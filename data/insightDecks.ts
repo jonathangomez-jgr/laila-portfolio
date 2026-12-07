@@ -1,4 +1,5 @@
 import type { ExecutiveDeck } from "./executiveDecks";
+import { knowledgeRagAgentforceDeck } from "./insightKnowledgeRag";
 
 export type InsightDeck = ExecutiveDeck & {
   insightSlug: string;
@@ -2673,6 +2674,7 @@ export const insightDecks: InsightDeck[] = [
       },
     ],
   },
+  knowledgeRagAgentforceDeck,
 ];
 
 export function getInsightDeck(insightSlug: string): InsightDeck | undefined {

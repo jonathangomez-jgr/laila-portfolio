@@ -1,3 +1,5 @@
+import { knowledgeRagAgentforce } from "./insightKnowledgeRag";
+
 export type InsightBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; level: 2 | 3; text: string; id?: string }
@@ -10321,4 +10323,4 @@ const inteligenciaArtificialParaTodos: Insight = {
   ],
 };
 
-export const insights: Insight[] = [multiAgent, customerFeedback, headlessFeedback, digitalEngagement, retailAiMexico, retailAiColombia, retailAiCentroamerica, headlessCioMexico, agentforceBuilder, inteligenciaArtificialParaTodos];
+export const insights: Insight[] = [multiAgent, customerFeedback, headlessFeedback, digitalEngagement, retailAiMexico, retailAiColombia, retailAiCentroamerica, headlessCioMexico, agentforceBuilder, inteligenciaArtificialParaTodos, knowledgeRagAgentforce];
