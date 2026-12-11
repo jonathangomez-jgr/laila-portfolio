@@ -131,6 +131,26 @@ const BETTERWARE_DOCS: DocEntry[] = [
     visibleTo: ["Salesforce", "Partner", "Client"],
   },
   {
+    slug: "avance-semanal-2026-12-11",
+    label: "Avance Semanal · Semana del 7 al 11 dic",
+    description:
+      "Presentación ejecutiva de 9 slides: versiones 64 a 67, Insiders al 76%, Betty frente al agente anterior, plan de reemplazo de acciones (60 casos en 7 etapas), avance en el sandbox y decisiones pendientes.",
+    url: "/Customers/Betterware/files/Avance_Semanal_Betty_2026_12_11.pdf",
+    category: "Ejecutivo",
+    icon: "📈",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
+    slug: "avance-semanal-2026-12-11-slides",
+    label: "Avance Semanal · Semana del 7 al 11 dic (versión slides)",
+    description:
+      "Misma presentación en formato de slides para proyectar: flechas para avanzar, F pantalla completa y N notas del orador.",
+    url: "/Customers/Betterware/files/avance-semanal-2026-12-11/index.html",
+    category: "Ejecutivo",
+    icon: "🖥️",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
     slug: "avance-semanal-2026-12-04",
     label: "Avance Semanal · Semana del 30 nov al 4 dic",
     description:
