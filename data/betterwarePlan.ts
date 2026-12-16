@@ -1101,6 +1101,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["6 clases remediadas · 0 without sharing en acciones de datos"],
     references: [],
     tags: ["security"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre. Con los PRs de sharing de dic-2026, las clases del camino del agente se ejecutan todas con sharing: la consulta de hijas de linaje pasó a un clon propio y el estatus de pedido a with sharing. Las 29 clases without sharing que quedan en la org pertenecen a otros procesos (alertas, resumen operativo, pedidos extemporáneos anteriores) y el agente no las alcanza.",
+      },
+    ],
   }),
   act({
     id: "2.8",
@@ -1120,6 +1127,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["46 funciones GenAI (desde 50)"],
     references: [],
     tags: ["cleanup"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre. Las acciones de horario duplicadas se retiraron del agente (check_business_hours y check_business_hours_payments) y la recolección de devoluciones es una sola. Lo que se declara en varios subagentes (validación de linaje, horario por área, Knowledge) apunta al mismo componente: en Agent Script las acciones son por subagente.",
+      },
+    ],
   }),
   act({
     id: "2.9",
@@ -1139,6 +1153,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Bundle V40 retrievable sin errores"],
     references: [],
     tags: ["cleanup"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "No aplica. La referencia pertenece al agente anterior (V40), que se retira en la actividad 4.6; solo se corrige desde Setup de ese agente y no afecta a Betty. Se cierra aquí y se atiende al deprecar V40.",
+      },
+    ],
   }),
   act({
     id: "2.10",
