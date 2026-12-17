@@ -15,6 +15,11 @@ export type ProtectedFile = {
 const BETTERWARE_SEGUIMIENTO_ROLES: readonly PortalRole[] = ["Salesforce", "Client"];
 
 export const PROTECTED_FILES: Record<string, ProtectedFile> = {
+  "betterware-directorio-acciones-pdf": {
+    slug: "betterware",
+    title: "FDE_Entrega_Directorio_Acciones_PDF",
+    roles: BETTERWARE_SEGUIMIENTO_ROLES,
+  },
   "betterware-seguimiento-diario-pdf": {
     slug: "betterware",
     title: "FDE_Seguimiento_Betty_Diario_PDF",

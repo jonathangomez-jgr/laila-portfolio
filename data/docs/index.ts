@@ -29,6 +29,16 @@ export const CATEGORY_ORDER: DocCategory[] = [
 // Betterware docs
 // ----------------------------------------------------------------------------
 const BETTERWARE_DOCS: DocEntry[] = [
+  {
+    slug: "directorio-acciones-betty",
+    label: "Directorio de acciones de Betty",
+    description:
+      "Qué hace cada subagente y cada acción de Betty, con qué datos trabaja, qué piezas la componen, cómo se conectan y qué hacer si algo falla. Documento de apropiación para el equipo de Betterware.",
+    url: "/api/portal/files/betterware-directorio-acciones-pdf",
+    category: "Técnico",
+    icon: "🗂️",
+    visibleTo: ["Salesforce", "Client"],
+  },
   // Seguimiento diario · archivos protegidos (Laila Files, ver protectedFiles.ts)
   {
     slug: "seguimiento-betty-diario",
