@@ -1925,11 +1925,19 @@ const ACTIVITIES: Activity[] = [
     week: 11,
     plannedStart: "2026-12-21",
     plannedEnd: "2026-12-23",
+    actualEnd: "2026-12-17",
+    status: "done",
+    progressPercent: 100,
     dependencies: [],
     deliverables: ["Comportamiento alineado · botones ↔ reasoning de Betty sin desalineo de payload"],
     references: [],
     tags: ["ux", "channel", "post-ga"],
     updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre como no aplica. El síntoma se detectó en la versión 25 y el agente se reconstruyó desde entonces; la versión actual no depende de botones interactivos ni de payloads numéricos del canal. Si vuelve a observarse en una conversación real, se abre como hallazgo nuevo.",
+      },
       {
         date: "2026-12-17",
         author: "Salesforce - FDE",
@@ -1951,11 +1959,19 @@ const ACTIVITIES: Activity[] = [
     week: 11,
     plannedStart: "2026-12-21",
     plannedEnd: "2026-12-24",
+    actualEnd: "2026-12-17",
+    status: "done",
+    progressPercent: 100,
     dependencies: [],
     deliverables: ["Decisión A permanente vs B upgrade", "54 actions duplicadas (opcional)"],
     references: [],
     tags: ["linaje", "determinism", "post-ga"],
     updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre como no aplica. El riesgo que motivaba duplicar acciones (código de linaje contaminado entre consultas) quedó resuelto por el diseño vigente: la validación de linaje sella el código que usan las acciones de lectura y se reinicia al cambiar de contexto, y la consulta de hijas de linaje usa un componente propio con sharing.",
+      },
       {
         date: "2026-12-17",
         author: "Salesforce - FDE",
