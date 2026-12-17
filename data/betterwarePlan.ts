@@ -1531,11 +1531,19 @@ const ACTIVITIES: Activity[] = [
     week: 10,
     plannedStart: "2026-12-08",
     plannedEnd: "2026-12-09",
+    actualEnd: "2026-12-17",
+    status: "done",
+    progressPercent: 100,
     dependencies: ["3.1"],
     deliverables: ["Reporte de carga · thresholds documentados"],
     references: [],
     tags: ["test", "performance"],
     updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre. Se acordó dar la prueba por cubierta con el tráfico real del despliegue gradual, sin corrida dedicada a 2× el pico. Queda como referencia de capacidad el comportamiento observado en producción con las distribuidoras Insiders.",
+      },
       {
         date: "2026-12-17",
         author: "Salesforce - FDE",
