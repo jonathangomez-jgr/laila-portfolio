@@ -1059,10 +1059,20 @@ const ACTIVITIES: Activity[] = [
     week: 6,
     plannedStart: "2026-11-02",
     plannedEnd: "2026-11-03",
+    actualEnd: "2026-12-17",
+    status: "done",
+    progressPercent: 100,
     dependencies: ["1.5.9"],
     deliverables: ["BW_InvConsultarRegistrosDS sin fault-swallow"],
     references: [],
     tags: ["error-handling"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre. El día de facturación de la consulta de estado de alta dejó de fallar en silencio: ahora usa un servicio propio con sharing que marca cuando el dato quedó incompleto y lo informa a la acción. Los 27 casos de prueba pasan en sandbox y está en producción desde el 17 de diciembre.",
+      },
+    ],
   }),
   act({
     id: "2.6",
@@ -1078,10 +1088,20 @@ const ACTIVITIES: Activity[] = [
     week: 6,
     plannedStart: "2026-11-03",
     plannedEnd: "2026-11-06",
+    actualEnd: "2026-12-17",
+    status: "done",
+    progressPercent: 100,
     dependencies: ["1.5.9"],
     deliverables: ["20 Flows con fault paths · tests de regresión"],
     references: [],
     tags: ["error-handling", "flows"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre. Las rutas críticas del pase a asesor y del ruteo inicial ya tienen camino de falla: si un bot o el destino fallan, la conversación cae a la cola de Gestión en lugar de perderse. Las consultas de venta por catálogo se dejan sin cambio a propósito, porque un camino de falla enmascarado haría que el agente diga que no hay información; ese ajuste va junto con la siguiente actualización de instrucciones. Verificado el despliegue y las versiones activas en producción; la prueba en una conversación real de WhatsApp queda pendiente de contar con un número autorizado.",
+      },
+    ],
   }),
   act({
     id: "2.7",
