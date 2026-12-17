@@ -1483,6 +1483,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Test spec con 30+ escenarios · CI green"],
     references: [],
     tags: ["test"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Estado real. La cobertura de escenarios se resolvió con bancos propios en lugar de un solo test spec: regresión anonimizada por PR, banco del pedido extemporáneo y banco de Knowledge con 4,788 escenarios, además del preview autenticado. Pendiente: decidir si el entregable formal es el test spec del agente o este conjunto de bancos, y consolidarlo en un índice único.",
+      },
+    ],
   }),
   act({
     id: "3.2",
@@ -1502,6 +1509,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Reporte de seguridad · 0 hallazgos abiertos"],
     references: [],
     tags: ["security", "test"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Estado real. La revisión de seguridad se hizo a través de la auditoría de acciones (312 hallazgos), la remediación de sharing en el camino del agente, el reset de contraseña por código y la regla de que solo escala quien está autenticado. Pendiente: un reporte de cierre que mapee cada hallazgo SEC original a su remedio y a su evidencia.",
+      },
+    ],
   }),
   act({
     id: "3.3",
@@ -1521,6 +1535,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Reporte de carga · thresholds documentados"],
     references: [],
     tags: ["test", "performance"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Sin prueba de carga formal. El tráfico real del despliegue gradual ha servido como referencia de comportamiento, pero no hay corrida a 2× el pico. Pendiente decidir con Betterware si se hace una corrida dedicada o si se da por cubierta con el tráfico observado.",
+      },
+    ],
   }),
   act({
     id: "3.4",
@@ -1540,6 +1561,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Suite regresión 100% green · coverage 80%+"],
     references: [],
     tags: ["test"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Estado real. Cada cambio a producción pasa por pruebas Apex (cobertura mínima de 85 % en las clases nuevas) y regresión del agente dentro del PR. Pendiente: un corte único que reúna cobertura y resultados de toda la suite.",
+      },
+    ],
   }),
   act({
     id: "3.5",
@@ -1559,6 +1587,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["UAT sign-off formal"],
     references: [],
     tags: ["uat", "critical-path"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Estado real. Betterware ha probado el agente en varias rondas y el asistente de aceptación está en uso. Pendiente: cerrar la evaluación y obtener la firma formal.",
+      },
+    ],
   }),
   act({
     id: "3.6",
@@ -1574,18 +1609,28 @@ const ACTIVITIES: Activity[] = [
     week: 10,
     plannedStart: "2026-12-09",
     plannedEnd: "2026-12-11",
+    actualEnd: "2026-12-17",
+    status: "done",
+    progressPercent: 100,
     dependencies: ["3.5"],
     deliverables: ["0 bugs críticos abiertos al cierre"],
     references: [],
     tags: ["dev"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Cierre. El ciclo de corrección sobre hallazgos de pruebas y de Betterware se ha ejecutado de forma continua desde octubre (versiones 53 a 73), con cada ajuste promovido por tren y verificado en producción. Los hallazgos nuevos que aparezcan se atienden por el mismo carril, sin actividad aparte.",
+      },
+    ],
   }),
   act({
     id: "3.7",
     phaseId: "f3",
     number: "3.7",
-    title: "Pre-prod rehearsal 100%",
+    title: "Promoción controlada y rollback",
     description:
-      "Deploy a producción con feature flag al 100% en un ambiente de staging para validar que todos los hooks funcionan sin sorpresas. Rollback drill final.",
+      "No hubo ambiente de staging ni feature flag al 100 %: el proyecto avanzó con trabajo en sandbox, PR revisado, aprobación explícita, promoción a producción dos veces por semana y despliegue gradual por distribuidoras Insiders. Entregable: el procedimiento de promoción y de reversa documentado y probado (reversa del sorteo de Insiders, versión anterior del agente lista para activar).",
     owner: "Salesforce - FDE",
     collaborators: ["Partner"],
     delegableToPartner: false,
@@ -1594,9 +1639,16 @@ const ACTIVITIES: Activity[] = [
     plannedStart: "2026-12-11",
     plannedEnd: "2026-12-11",
     dependencies: ["3.6"],
-    deliverables: ["Rehearsal 100% exitoso · rollback drill validado"],
+    deliverables: ["Procedimiento de promoción y rollback documentado y validado"],
     references: [],
     tags: ["deploy", "critical-path"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Actividad redefinida para reflejar cómo se ha operado: promoción controlada en lugar de rehearsal en staging. Pendiente: dejar el procedimiento de reversa escrito en el runbook y validarlo una vez.",
+      },
+    ],
   }),
   act({
     id: "3.8",
@@ -1619,6 +1671,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Runbook · dashboards · docs completas"],
     references: [],
     tags: ["doc"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Pendiente principal: el directorio de acciones con su diagrama (qué hace cada acción, qué componentes usa y por qué existe) y el runbook de incidentes, para que el equipo de Betterware pueda operar y extender la solución.",
+      },
+    ],
   }),
   act({
     id: "3.9",
@@ -1638,6 +1697,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Minuta ER5 · aprobación 100% rollout"],
     references: [],
     tags: ["executive", "critical-path"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Sin decisión todavía. Depende de cerrar los pendientes de 3.1 a 3.5 y de definir el porcentaje y la fecha del despliegue completo.",
+      },
+    ],
   }),
 
   // ============== FASE 4 — GO-LIVE 100% + HANDOFF (Lun 2026-12-14 → Vie 2026-12-18) ==============
@@ -1647,7 +1713,7 @@ const ACTIVITIES: Activity[] = [
     number: "4.1",
     title: "Corte final: 100% de acciones en implementación propia",
     description:
-      "Betty ya atiende el 100% del tráfico desde el GA (3-nov). Este corte final retira las últimas dependencias de acciones legacy en 48 horas: lunes se activan los reemplazos restantes, martes se confirma cero regresión. V40 queda solo como rollback de emergencia.",
+      "El despliegue de Betty es gradual por distribuidoras Insiders; el resto del tráfico sigue en el agente anterior. El corte final consiste en llevar Betty al 100 % del tráfico una vez aprobado el go/no-go (3.9), confirmar un periodo sin regresión y retirar las últimas dependencias del agente anterior. Los componentes propios ya cubren las acciones del agente (39 de 42 destinos, los otros 3 son consultas públicas).",
     owner: "Salesforce - FDE",
     collaborators: ["Partner", "Betterware - IT Lead"],
     delegableToPartner: true,
@@ -1659,6 +1725,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["100% de acciones de Betty sobre implementación propia"],
     references: [],
     tags: ["deploy", "critical-path"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Descripción corregida: el texto anterior daba por hecho el 100 % del tráfico desde el 3 de noviembre, y el despliegue ha sido gradual. La fecha de corte se define en 3.9.",
+      },
+    ],
   }),
   act({
     id: "4.2",
@@ -1678,6 +1751,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Log del war room · decisiones documentadas"],
     references: [],
     tags: ["ops", "critical-path"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Se activa al ejecutar el corte final (4.1). Sin cambios en el alcance.",
+      },
+    ],
   }),
   act({
     id: "4.3",
@@ -1697,6 +1777,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Reporte diario de salud (5 días)"],
     references: [],
     tags: ["ops"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Se activa al ejecutar el corte final (4.1). Entre tanto el seguimiento diario de Betty frente al agente anterior cumple esa función.",
+      },
+    ],
   }),
   act({
     id: "4.4",
@@ -1713,9 +1800,16 @@ const ACTIVITIES: Activity[] = [
     plannedStart: "2026-12-17",
     plannedEnd: "2026-12-17",
     dependencies: ["4.3"],
-    deliverables: ["Grabación training · deck handoff · Q&A"],
+    deliverables: ["Grabación training · deck handoff · Q&A", "Directorio de acciones y diagrama de la solución"],
     references: [],
     tags: ["handoff"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Se agrega como insumo el directorio de acciones con diagrama, para que el equipo pueda entender y apropiarse de cada componente.",
+      },
+    ],
   }),
   act({
     id: "4.5",
@@ -1732,9 +1826,16 @@ const ACTIVITIES: Activity[] = [
     plannedStart: "2026-12-17",
     plannedEnd: "2026-12-18",
     dependencies: ["4.4"],
-    deliverables: ["Acta de entrega firmada"],
+    deliverables: ["Acta de entrega firmada", "Directorio de acciones y diagrama de la solución"],
     references: [],
     tags: ["handoff"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Se agrega el directorio de acciones con diagrama como parte de los artefactos entregables.",
+      },
+    ],
   }),
   act({
     id: "4.6",
@@ -1754,6 +1855,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["V40 marcado como legacy"],
     references: [],
     tags: ["deploy"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "Depende del corte final (4.1): mientras exista tráfico que se enruta al agente anterior, no se puede marcar como legacy. También agrupa el retiro de su bundle y de los componentes que solo él usa (ver 2.9).",
+      },
+    ],
   }),
   act({
     id: "4.7",
@@ -1821,6 +1929,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Comportamiento alineado · botones ↔ reasoning de Betty sin desalineo de payload"],
     references: [],
     tags: ["ux", "channel", "post-ga"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "En revisión. La actividad nació de una sesión de octubre (versión 25). Hay que comprobar si el desalineo entre botones y respuesta sigue ocurriendo en la versión actual; si no, se cierra como no aplica. Si sigue, pasa al backlog.",
+      },
+    ],
   }),
   act({
     id: "4.10",
@@ -1840,6 +1955,13 @@ const ACTIVITIES: Activity[] = [
     deliverables: ["Decisión A permanente vs B upgrade", "54 actions duplicadas (opcional)"],
     references: [],
     tags: ["linaje", "determinism", "post-ga"],
+    updates: [
+      {
+        date: "2026-12-17",
+        author: "Salesforce - FDE",
+        note: "En revisión. El diseño de linaje cambió desde octubre (validación de linaje, consulta de hijas con componente propio con sharing). Hay que decidir si la duplicación de acciones aún aporta algo; si no, se cierra como no aplica o pasa al backlog.",
+      },
+    ],
   }),
 ];
 
