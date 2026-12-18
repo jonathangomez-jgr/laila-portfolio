@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Betty FDE · Estrategia de Knowledge · 18 de diciembre de 2026</title>
+<style>
+@font-face{font-family:"Avant Garde for Salesforce";src:url(assets/fonts/AvantGardeForSalesforceW05-Dm.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Light.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Semibold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Bold.woff) format("woff");font-weight:700;font-display:swap}
+
+/* ===== THEME: salesforce-brand (Sacred palette) — copied from the engine theme, do not invent hex ===== */
+:root{
+  --ink:#001E5B;--ink2:#052663;--ink3:#0a2f74;--ink4:#103a86;
+  --line:#1c3f80;--line2:#2b4f95;
+  --text:#EAF5FE;--muted:#a8c2ec;--faint:#7592c4;
+  --accent:#00B3FF;--accent-soft:#90D0FE;--accent-dim:rgba(0,179,255,.14);
+  --electric:#066AFE;--electric-2:#022AC0;
+  --good:#04E1CB;--good-dim:rgba(4,225,203,.14);--warn:#FCC003;--warn-dim:rgba(252,192,3,.14);
+  --pink:#FF538A;--pink-dim:rgba(255,83,138,.14);--violet:#D17DFE;--violet-dim:rgba(209,125,254,.14);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:"Avant Garde for Salesforce","Salesforce Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Salesforce Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* chart series in stack order def,esc,aba,amb — validated with dataviz validate_palette.js on surface #052663 (dark): ALL CHECKS PASS; Not set = neutral gray + hatch (no data) */
+  --c-def:#199e70;--c-amb:#3987e5;--c-esc:#9085e9;--c-aba:#d95926;--c-not:#4a6396;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000f33;font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ===== fixed 1920x1080 canvas, scaled to fit ===== */
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 82% 2%, rgba(0,179,255,.18), transparent 46%),
+    radial-gradient(120% 120% at 6% 104%, rgba(6,106,254,.22), transparent 54%),
+    radial-gradient(150% 120% at 50% 42%, #062a75 0%, #001E5B 62%, #001542 100%)}
+.progress{position:absolute;top:0;left:0;height:5px;z-index:50;background:linear-gradient(90deg,var(--accent),var(--electric),var(--good));box-shadow:0 0 14px rgba(0,179,255,.6);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+
+.slide{position:absolute;inset:0;padding:92px 120px 134px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(144,208,254,.07) 1px,transparent 1.5px);background-size:34px 34px}
+.slide>*{position:relative;z-index:1}
+
+/* chrome */
+.pill{position:absolute!important;top:34px;right:44px;z-index:6;display:flex;align-items:center;gap:16px;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 26px rgba(0,10,40,.35)}
+.pill img.jafra{height:24px}
+.pill i{width:1px;height:24px;background:#c9d3e2}
+.pill img{height:26px;display:block}
+.snum{position:absolute!important;bottom:34px;right:48px;font-size:15px;letter-spacing:.16em;color:var(--faint);font-weight:600}
+.src{position:absolute!important;bottom:28px;left:120px;right:250px;font-size:15px;color:#9db4dc;line-height:1.38;border-top:1px solid rgba(144,208,254,.18);padding-top:8px}
+.src::before{content:"Fuente · ";font-weight:700;color:var(--accent-soft)}
+.eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-soft);padding:8px 16px;border-radius:999px;background:var(--accent-dim);border:1px solid rgba(0,179,255,.3);margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.eyebrow.pk{color:#ff8db1;background:var(--pink-dim);border-color:rgba(255,83,138,.35)}
+.eyebrow.gd{color:var(--good);background:var(--good-dim);border-color:rgba(4,225,203,.35)}
+.eyebrow.yl{color:var(--warn);background:var(--warn-dim);border-color:rgba(252,192,3,.35)}
+
+h1{font-family:var(--display);font-weight:600;font-size:104px;line-height:1.02;letter-spacing:-.025em}
+h2{font-family:var(--display);font-weight:600;font-size:58px;line-height:1.08;letter-spacing:-.02em;max-width:1500px}
+h3{font-size:27px;font-weight:700;line-height:1.25;color:#fff}
+p,li{font-size:23px;line-height:1.5;color:var(--muted)}
+b,strong{color:#fff;font-weight:700}
+.lede{font-size:27px;line-height:1.45;color:var(--muted);max-width:1300px;margin-top:18px}
+.mono{font-family:var(--mono)}
+.grad{background:linear-gradient(92deg,#90D0FE,#00B3FF 40%,#04E1CB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* cards */
+.card{position:relative;background:rgba(10,47,116,.62);border:1px solid var(--line2);border-radius:22px;padding:28px 30px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,8,32,.35);overflow:hidden}
+.card.bar::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--accent),var(--electric))}
+.card.bar.g::before{background:linear-gradient(90deg,var(--good),var(--accent))}
+.card.bar.y::before{background:linear-gradient(90deg,var(--warn),#ff9f45)}
+.card.bar.p::before{background:linear-gradient(90deg,var(--pink),var(--violet))}
+.card.bar.v::before{background:linear-gradient(90deg,var(--violet),var(--electric))}
+.card .k{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:10px}
+.card p{font-size:21px}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+/* evidence level chips */
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 9px;border-radius:8px;font-size:15px;font-weight:700;font-family:var(--mono);margin-right:10px;vertical-align:3px}
+.lv.A{background:rgba(0,179,255,.18);color:var(--accent-soft);border:1px solid rgba(0,179,255,.45)}
+.lv.B{background:var(--violet-dim);color:#e3b6ff;border:1px solid rgba(209,125,254,.45)}
+.lv.C{background:var(--warn-dim);color:var(--warn);border:1px solid rgba(252,192,3,.45)}
+
+/* session buttons */
+.ses{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(144,208,254,.4);color:#fff;text-decoration:none;font-size:17px;font-weight:600;transition:background .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ses:hover{background:rgba(0,179,255,.22);transform:translateY(-3px)}
+.ses .id{font-family:var(--mono);font-size:14px;color:var(--accent-soft);font-weight:500}
+.ses::after{content:"↗";color:var(--accent)}
+.sesrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+/* status (always icon + label) */
+.st{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font-size:15.5px;font-weight:700;white-space:nowrap;border:1px solid}
+.st.ok{color:var(--good);background:var(--good-dim);border-color:rgba(4,225,203,.4)}
+.st.mid{color:var(--warn);background:var(--warn-dim);border-color:rgba(252,192,3,.4)}
+.st.no{color:#ff8db1;background:var(--pink-dim);border-color:rgba(255,83,138,.4)}
+
+/* sparkles: edges only */
+.spk{position:absolute!important;z-index:2;pointer-events:none;width:56px;height:auto}
+/* big stat */
+.big{font-family:var(--display);font-weight:600;font-size:120px;line-height:.95;letter-spacing:-.03em;color:#fff}
+.big.md{font-size:84px}
+.big small{font-size:.42em;color:var(--accent-soft);letter-spacing:0}
+
+/* dividers */
+.divider{justify-content:center;align-items:flex-start;background:radial-gradient(1200px 820px at 70% 30%,#0b3a8f 0%,#001E5B 55%,#000f33 100%)}
+.divider::after{background-image:linear-gradient(rgba(0,179,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,179,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(1100px 760px at 60% 45%,#000 0%,transparent 75%);mask-image:radial-gradient(1100px 760px at 60% 45%,#000 0%,transparent 75%)}
+.divider .glow{position:absolute;width:900px;height:900px;right:-120px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,179,255,.28),transparent 64%);filter:blur(10px);z-index:0}
+.divider.pk .glow{background:radial-gradient(circle,rgba(255,83,138,.24),transparent 64%)}
+.divider.gd .glow{background:radial-gradient(circle,rgba(4,225,203,.22),transparent 64%)}
+.divider .chap{font-family:var(--display);font-size:260px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(144,208,254,.55);margin-bottom:30px}
+.divider h2{font-size:96px;max-width:1680px}
+.divider .lede{font-size:30px}
+
+/* tooltip */
+#tip{position:fixed;z-index:100;pointer-events:none;background:#fff;color:#001E5B;font-size:15px;font-weight:600;padding:8px 12px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;transition:opacity .12s;white-space:nowrap}
+#tip b{color:#001E5B}
+svg text{font-family:var(--sans)}
+.chart{width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:22px;font-size:17px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+
+/* tables */
+table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:18px;background:rgba(5,38,99,.7);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.tb th{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);text-align:left;padding:13px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line2);font-weight:700}
+.tb td{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.32;vertical-align:middle}
+.tb td:first-child{color:#fff;font-weight:700}
+.tb tr:last-child td{border-bottom:none}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:-1px;flex-shrink:0}.sem.g{background:var(--good)}.sem.y{background:var(--warn)}.sem.r{background:var(--pink)}.sm18 td{padding:7px 14px}tr.rg td{background:rgba(4,225,203,.05)}tr.ry td{background:rgba(252,192,3,.06)}tr.rr td{background:rgba(255,83,138,.08)}.pn{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--pink-dim);color:#ff8db1;border:1px solid rgba(255,83,138,.4)}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:7px;background:var(--accent-dim);color:var(--accent-soft);white-space:nowrap}
+
+/* finding layout */
+.fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.fnum{font-family:var(--display);font-size:30px;color:var(--accent);letter-spacing:.04em}
+.fcols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:30px;flex:1;min-height:0}
+.fcols .card h3{margin-bottom:12px}
+.fcols ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+.fcols li{font-size:22.5px;line-height:1.42}
+.gate{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:16px;background:rgba(4,225,203,.1);border:1px solid rgba(4,225,203,.4);font-size:19px;color:#d9fffa}
+.gate .gk{font-family:var(--mono);font-weight:700;color:var(--good);font-size:18px;white-space:nowrap}
+.why{margin-top:22px;padding:18px 22px;border-radius:14px;background:rgba(0,179,255,.08);border-left:4px solid var(--accent)}
+.why .k{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:6px}
+.why p{font-size:22px;color:var(--text);line-height:1.45}
+.fcols>div:last-child>.card{flex:1;display:flex;flex-direction:column}
+.fcols>div:last-child>.card p{font-size:22.5px!important;line-height:1.5}
+.fcols>div:last-child .v41{margin-top:auto}
+.v41{font-size:20.5px;line-height:1.45;color:var(--muted);padding:14px 18px;border-radius:14px;background:rgba(209,125,254,.08);border:1px solid rgba(209,125,254,.3);margin-top:14px}
+.v41 b{color:#e9c8ff}
+
+.rm .slide{transition:none!important}
+.cover-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}.cover-title .wi{display:inline-block}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ===== extras de esta sesión ===== */
+.det{color:var(--accent)}.prob{color:var(--pink)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700;border:1px solid;white-space:nowrap}
+.chip.d{color:var(--accent-soft);background:var(--accent-dim);border-color:rgba(0,179,255,.45)}
+.chip.p{color:#ff8db1;background:var(--pink-dim);border-color:rgba(255,83,138,.45)}
+.chip.b{color:#e3b6ff;background:var(--violet-dim);border-color:rgba(209,125,254,.45)}
+.chip.g{color:var(--good);background:var(--good-dim);border-color:rgba(4,225,203,.4)}
+.chip.y{color:var(--warn);background:var(--warn-dim);border-color:rgba(252,192,3,.4)}
+.btn{font-family:var(--sans);font-size:20px;font-weight:700;color:#fff;background:linear-gradient(92deg,var(--electric),var(--accent));border:0;border-radius:999px;padding:14px 28px;cursor:pointer;box-shadow:0 10px 26px rgba(0,100,255,.35);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,140,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(144,208,254,.4);box-shadow:none}
+.btn.sm{font-size:17px;padding:10px 20px}
+.code{font-family:var(--mono);font-size:18px;line-height:1.55;color:#cfe4ff;background:rgba(0,15,51,.7);border:1px solid var(--line2);border-radius:14px;padding:16px 20px;white-space:pre-wrap}
+.code .kw{color:#ff8db1}.code .vr{color:var(--good)}.code .cm{color:var(--faint)}
+.quote{border-left:4px solid var(--accent);padding:6px 0 6px 22px;font-size:25px;line-height:1.45;color:var(--text);font-style:italic}
+.quote small{display:block;margin-top:8px;font-style:normal;font-size:16px;color:var(--faint);letter-spacing:.04em}
+
+/* simulador A/B */
+.trial{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+.trial .t{height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:background .2s}
+.t.ok{background:var(--good-dim);border-color:rgba(4,225,203,.5)}
+.t.bad{background:var(--pink-dim);border-color:rgba(255,83,138,.55)}
+.t.mid{background:var(--warn-dim);border-color:rgba(252,192,3,.5)}
+.t.alt{background:var(--violet-dim);border-color:rgba(209,125,254,.5)}
+.score{font-family:var(--display);font-size:64px;line-height:1}
+.score small{font-size:.38em;color:var(--accent-soft)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative;margin-top:40px}
+.pipe::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--pink),var(--accent));opacity:.55}
+.pn{position:relative;font-family:var(--sans);text-align:center;color:#fff;background:rgba(10,47,116,.7);border:2px solid var(--line2);border-radius:20px;padding:84px 12px 20px;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+.pn .bubble{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:28px;color:#001E5B;background:var(--accent);box-shadow:0 0 0 8px rgba(0,179,255,.18)}
+.pn.p .bubble{background:var(--pink);box-shadow:0 0 0 8px rgba(255,83,138,.2)}
+.pn:hover{transform:translateY(-5px)}
+.pn.on{border-color:#fff;background:rgba(6,106,254,.4)}
+.pn.p.on{background:rgba(255,83,138,.28)}
+.pn h3{font-size:20px;line-height:1.2}
+.pn span{display:block;margin-top:8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent-soft)}
+.pn.p span{color:#ff8db1}
+
+/* mapa de subagentes */
+.smap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.sa{font-family:var(--sans);text-align:left;color:#fff;background:rgba(10,47,116,.62);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;cursor:pointer;font-size:19px;font-weight:700;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+.sa small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:3px}
+.sa:hover{transform:translateY(-4px);border-color:var(--accent)}
+.sa.on{border-color:#fff;background:rgba(6,106,254,.45)}
+.sa.star{border-color:rgba(252,192,3,.6)}
+
+/* interruptor */
+.sw{display:inline-flex;align-items:center;gap:16px;cursor:pointer;background:none;border:0;color:#fff;font-family:var(--sans);font-size:22px;font-weight:700}
+.sw i{width:78px;height:42px;border-radius:999px;background:#334a7d;position:relative;transition:background .25s;flex-shrink:0}
+.sw i::after{content:"";position:absolute;top:5px;left:5px;width:32px;height:32px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sw.on i{background:var(--good)}.sw.on i::after{transform:translateX(36px)}
+.tool{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 20px;border-radius:14px;border:1px solid var(--line2);margin-top:12px;transition:all .35s}
+.tool b{font-family:var(--mono);font-size:19px}
+.tool .cond{font-family:var(--mono);font-size:15px;color:var(--faint)}
+.tool.on{background:var(--good-dim);border-color:rgba(4,225,203,.55)}
+.tool.off{opacity:.38;background:rgba(255,255,255,.02)}
+.vrow{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:12px;background:rgba(0,15,51,.55);border:1px solid var(--line);margin-top:10px;font-size:19px}
+.vrow .nm{font-family:var(--mono);color:var(--good)}
+.vrow .vl{font-family:var(--mono);color:#fff;font-weight:700}
+.vrow small{display:block;font-size:14px;color:var(--faint);font-family:var(--sans)}
+
+/* quiz */
+.qz{font-family:var(--sans);text-align:left;color:#fff;background:rgba(10,47,116,.62);border:1px solid var(--line2);border-radius:20px;padding:22px 26px;cursor:pointer;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
+.qz:hover{transform:translateY(-4px)}
+.qz h3{font-size:23px;line-height:1.3}
+.qz .hint{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);font-weight:700}
+.qz .ans{display:none;font-size:18px;line-height:1.4;color:var(--muted);margin-top:10px}
+.qz.open{cursor:default}
+.qz.open .ans{display:block}
+.qz.open .hint{display:none}
+.qz.open.llm{border-color:rgba(255,83,138,.6);background:rgba(255,83,138,.1)}
+.qz.open.cod{border-color:rgba(0,179,255,.6);background:rgba(0,179,255,.1)}
+.qz.open.amb{border-color:rgba(209,125,254,.6);background:rgba(209,125,254,.1)}
+
+/* notas del orador */
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(0,10,40,.96);border-top:2px solid var(--accent);padding:18px 40px 22px;display:none;max-height:38vh;overflow:auto}
+#notes.show{display:block}
+#notes .nh{display:flex;justify-content:space-between;gap:20px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent-soft);margin-bottom:8px}
+#notes .nb{font-size:19px;line-height:1.55;color:#eaf5fe;max-width:1500px}
+aside.notes{display:none}
+.hl{background:linear-gradient(transparent 62%,rgba(0,179,255,.35) 0)}
+.big2{font-family:var(--display);font-weight:600;font-size:150px;line-height:.95;letter-spacing:-.03em}
+.stat .lb{font-size:19px;line-height:1.35;margin-top:10px;color:var(--muted)}
+
+.card p{font-size:25px}.card h3{font-size:30px}.tb{font-size:23px}.tb td{padding:18px 20px}.tb th{font-size:15px}.why p{font-size:25px}.lede{font-size:26px!important}
+.tb.compact td{padding-top:11px;padding-bottom:11px}
+.tb.compact th{padding-top:12px;padding-bottom:12px}
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="progress" id="progress"></div>
+<section class="slide cover" data-anim="cover"><img class="spk" src="assets/img/sp-pink.png" alt="" style="left:54px;top:170px;width:88px"><img class="spk" src="assets/img/sp-yellow.png" alt="" style="left:96px;bottom:150px;width:40px"><img class="spk" src="assets/img/sp-green.png" alt="" style="right:64px;bottom:120px;width:60px"><div class="body" style="justify-content:center"><div class="eyebrow" data-a>Betterware × Salesforce · Knowledge · 18 de diciembre</div><h1 class="cover-title" style="max-width:1300px">Estrategia de Knowledge:<br><span class="grad">qué buscador, qué artículos, qué resultado</span></h1></div><img class="astro" src="assets/img/agent-astro.png" alt="" style="position:absolute;right:150px;top:300px;width:470px;z-index:1"><aside class="notes">Resultado de las pruebas comparativas.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Resumen</div><h2 data-a>Filtrar, limpiar el índice <span class="grad">y corregir el contenido</span></h2><div class="grid g4" style="margin-top:44px" data-pop><div class="card bar "><div class="k">Primer resultado</div><div class="big md" style="font-size:72px">87%</div><p style="margin-top:10px">Con filtros, contra 85.5% hoy.</p></div><div class="card bar g"><div class="k">No vigentes</div><div class="big md" style="font-size:72px">0%</div><p style="margin-top:10px">Hoy ≈22% de los resultados son borradores o archivados.</p></div><div class="card bar y"><div class="k">Agente correcto</div><div class="big md" style="font-size:72px">93%</div><p style="margin-top:10px">Con filtros o índice limpio; ≈92% sin ellos (estimado).</p></div><div class="card bar p"><div class="k">Contenido</div><div class="big md" style="font-size:72px">319</div><p style="margin-top:10px">de 815 artículos con algún ajuste (39%).</p></div></div><aside class="notes">Resumen ejecutivo.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Qué se probó</div><h2 data-a>Cinco opciones, <span class="grad">un mismo banco de pruebas</span></h2><div class="grid g2" style="margin-top:34px" data-pop><div class="card"><table class="tb"><thead><tr><th>Opción</th><th>Qué es</th></tr></thead><tbody><tr><td><b>A</b></td><td>Configuración actual</td></tr><tr><td><b>A+</b></td><td>Actual + filtros</td></tr><tr><td><b>B</b></td><td>Índice nuevo</td></tr><tr><td><b>C</b></td><td>Índice nuevo + filtros</td></tr><tr><td><b>D</b></td><td>Índice nuevo + filtros nativos</td></tr></tbody></table></div><div class="card bar"><div class="k">Dos pruebas</div><p><b>19,128 búsquedas</b>: 4,782 consultas de 6 tipos × 4 opciones.</p><p style="margin-top:14px"><b>2,400 respuestas del agente</b>: 600 consultas × 4 opciones, calificadas a ciegas.</p><p style="margin-top:14px">Todo en un entorno paralelo; la configuración vigente no se tocó.</p></div></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Búsqueda</div><h2 data-a>Con filtros el acierto sube <span class="grad">y los resultados llegan limpios</span></h2><div class="grid g2" style="margin-top:34px" data-pop><div class="card"><div class="k">Primer lugar (%)</div><svg viewBox="0 0 560 294" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="SF Sans,Salesforce Sans,sans-serif"><rect x="36.0" y="26.9" width="118.0" height="233.1" rx="3" fill="#a8c2ec"/><text x="95.0" y="21.9" font-size="16.5" text-anchor="middle" fill="#FFFFFF" font-weight="600">85.5</text><text x="95.0" y="274" font-size="14.2" text-anchor="middle" fill="#a8c2ec">A</text><rect x="166.0" y="22.0" width="118.0" height="238.0" rx="3" fill="#00B3FF"/><text x="225.0" y="17.0" font-size="16.5" text-anchor="middle" fill="#FFFFFF" font-weight="600">87.3</text><text x="225.0" y="274" font-size="14.2" text-anchor="middle" fill="#a8c2ec">A+</text><rect x="296.0" y="27.2" width="118.0" height="232.8" rx="3" fill="#a8c2ec"/><text x="355.0" y="22.2" font-size="16.5" text-anchor="middle" fill="#FFFFFF" font-weight="600">85.4</text><text x="355.0" y="274" font-size="14.2" text-anchor="middle" fill="#a8c2ec">B</text><rect x="426.0" y="23.9" width="118.0" height="236.1" rx="3" fill="#00B3FF"/><text x="485.0" y="18.9" font-size="16.5" text-anchor="middle" fill="#FFFFFF" font-weight="600">86.6</text><text x="485.0" y="274" font-size="14.2" text-anchor="middle" fill="#a8c2ec">C</text></svg></div><div class="card"><div class="k">Top 10 (%) · resultados no vigentes</div><table class="tb"><thead><tr><th></th><th>Top 10</th><th>No vigentes</th></tr></thead><tbody><tr><td>A</td><td>97.2</td><td>22%</td></tr><tr><td>A+</td><td>98.7</td><td>0%</td></tr><tr><td>B</td><td>98.1</td><td>24%</td></tr><tr><td>C</td><td>98.7</td><td>0%</td></tr></tbody></table><p style="margin-top:14px">El filtro es la palanca; el índice limpio reduce 39% los fragmentos.</p></div></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Búsqueda por tipo</div><h2 data-a>Donde más se nota: <span class="grad">consultas coloquiales</span></h2><div class="card" style="margin-top:34px" data-a><table class="tb"><thead><tr><th>Tipo</th><th>A</th><th>A+</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>Título exacto</td><td>97.9%</td><td>97.9%</td><td>97.0%</td><td>98.0%</td></tr><tr><td>Pregunta del artículo</td><td>97.0%</td><td>97.0%</td><td>96.5%</td><td>96.6%</td></tr><tr><td>Natural</td><td>79.8%</td><td>82.9%</td><td>79.9%</td><td>82.4%</td></tr><tr><td>Palabras clave</td><td>85.9%</td><td>87.3%</td><td>86.3%</td><td>86.3%</td></tr><tr><td>Coloquial con errores</td><td>80.3%</td><td>85.9%</td><td>81.9%</td><td>84.6%</td></tr><tr><td>Situación larga</td><td>71.9%</td><td>73.0%</td><td>70.8%</td><td>71.8%</td></tr></tbody></table></div><aside class="notes">Primer lugar por tipo.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Agente</div><h2 data-a>A+, B y C empatan; <span class="grad">los filtros nativos quedan atrás</span></h2><div class="card" style="margin-top:34px" data-a><table class="tb"><thead><tr><th>Opción</th><th>Correcta</th><th>Parcial</th><th>Equivocada</th><th>Detalle no respaldado</th><th>Sin respuesta</th></tr></thead><tbody><tr><td><b>A+</b></td><td>92.2%</td><td>2.5%</td><td>0.5%</td><td>4.7%</td><td>0.2%</td></tr><tr><td><b>B</b></td><td>93.7%</td><td>2.5%</td><td>0.5%</td><td>2.5%</td><td>0.8%</td></tr><tr><td><b>C</b></td><td>93.5%</td><td>2.2%</td><td>0.5%</td><td>3.2%</td><td>0.7%</td></tr><tr><td><b>D</b></td><td>88.2%</td><td>7.0%</td><td>0.8%</td><td>0.8%</td><td>3.2%</td></tr></tbody></table></div><div class="card bar y" style="margin-top:24px" data-a><p>Margen de ±2 puntos con 600 consultas. D entrega 1,900 caracteres de contexto contra 4,000–7,000 y cae a 77% en situaciones largas.</p></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Agente completo</div><h2 data-a>Con el agente completo, <span class="grad">nuestra acción gana tres puntos</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><div class="k">600 consultas por versión · calificadas a ciegas</div><table class="tb"><thead><tr><th></th><th>Control (v1, acción actual)</th><th>v2 (nuestra acción)</th></tr></thead><tbody><tr><td>Correcta</td><td>75.0%</td><td><b>78.0%</b></td></tr><tr><td>Parcial</td><td>8.3%</td><td>5.5%</td></tr><tr><td>Equivocada</td><td>1.7%</td><td>1.7%</td></tr><tr><td>Detalle no respaldado</td><td>1.8%</td><td>1.2%</td></tr><tr><td>Transfiere o redirige</td><td>10.0%</td><td>11.3%</td></tr><tr><td>Sin respuesta</td><td>3.2%</td><td>2.3%</td></tr></tbody></table></div><div class="card bar"><div class="k">Cómo leerlo</div><p>La v2 resuelve 55 casos que el control no resolvía; el control, 37 que la v2 no.</p><p style="margin-top:14px">Gana en consultas naturales (76% a 87%) y con el texto del artículo (85% a 91%). Pierde en palabras clave (71% a 65%).</p><p style="margin-top:14px">Cuando el agente sí consulta Knowledge: 91.7% contra 85.7%.</p><p style="margin-top:14px">Dirección favorable, aún no concluyente (z = 1.9).</p></div></div><aside class="notes">Prueba en una copia separada del agente; mismas instrucciones, solo cambia la acción de Knowledge en los 17 temas.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Qué falta</div><h2 data-a>Mitad ruteo, <span class="grad">mitad contenido</span></h2><div class="card" style="margin-top:30px" data-a><table class="tb"><thead><tr><th>Causa de las 132 no correctas</th><th>Casos</th><th>De qué depende</th></tr></thead><tbody><tr><td>El agente no consulta Knowledge: transfiere, pide el folio o abre otro flujo</td><td>66 de 132</td><td>Ruteo e instrucciones del agente</td></tr><tr><td>Consulta Knowledge pero omite un dato clave (parcial)</td><td>29</td><td>Contenido y texto de la plantilla</td></tr><tr><td>Detalle no respaldado o respuesta equivocada con Knowledge</td><td>9</td><td>Contenido: contradicciones y artículos largos</td></tr><tr><td>Respuesta genérica o «no tengo esa información» con Knowledge</td><td>3</td><td>Búsqueda</td></tr><tr><td>Respuesta de otras acciones (traspasos, canjes, etc.)</td><td>resto</td><td>Sus propias acciones</td></tr></tbody></table></div><div class="card bar y" style="margin-top:24px" data-a><p>La mitad no es de búsqueda: el agente transfiere o redirige antes de consultar Knowledge. Hay que revisar esos casos uno por uno; algunas escaladas son diseño legítimo.</p></div><aside class="notes">Siguiente: medirlo en Betty, que consulta Knowledge por otra vía.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Recomendación</div><h2 data-a>Índice nuevo y limpio <span class="grad">con filtros y citas</span></h2><div class="grid g3" style="margin-top:36px" data-pop><div class="card bar g"><div class="k">C · Recomendada</div><p>87% primer lugar · 98.7% top 10 · 93.5% correctas · 0% no vigentes · 6.5 artículos distintos.</p></div><div class="card bar"><div class="k">A+ · Alternativa</div><p>Mismo resultado sin tocar el índice; menor cambio, índice más grande.</p></div><div class="card bar y"><div class="k">D · No</div><p>Menos contexto, más respuestas parciales y sin respuesta.</p></div></div><div class="card" style="margin-top:28px" data-a><p>Adoptarla implica apuntar el agente al nuevo buscador, activar citas por número de artículo y decidir 35 artículos sin casilla pública. Todo en borrador y con aprobación.</p></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Contenido</div><h2 data-a>Qué artículos se ajustan <span class="grad">y por qué</span></h2><div class="card" style="margin-top:30px" data-a><table class="tb"><thead><tr><th>Ajuste</th><th>Cuántos</th></tr></thead><tbody><tr><td>Fusionar duplicados</td><td>49 → 23</td></tr><tr><td>Dividir artículos largos</td><td>26 → 86</td></tr><tr><td>Resolver contradicciones</td><td>≥19 temas</td></tr><tr><td>Archivar copias en inglés</td><td>184</td></tr><tr><td>Completar variantes de pregunta</td><td>698</td></tr><tr><td><b>Con algún cambio</b></td><td><b>319 de 815</b></td></tr></tbody></table></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Evidencia</div><h2 data-a>El contenido corregido <span class="grad">sube 11 y 12 puntos</span></h2><div class="grid g2" style="margin-top:34px" data-pop><div class="card"><div class="k">Respuestas correctas del agente</div><svg viewBox="0 0 620 240" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="SF Sans,Salesforce Sans,sans-serif"><rect x="270" y="2" width="9" height="9" rx="2" fill="#a8c2ec"/><text x="283" y="10" font-size="14.2" fill="#EAF5FE">Antes</text><rect x="380" y="2" width="9" height="9" rx="2" fill="#00B3FF"/><text x="393" y="10" font-size="14.2" fill="#EAF5FE">Nuevo</text><text x="262" y="46" font-size="15.8" fill="#EAF5FE" text-anchor="end">Garantía · piloto</text><rect x="270" y="24" width="229.1" height="18" rx="3" fill="#a8c2ec"/><text x="505.1" y="39" font-size="15.8" font-weight="600" fill="#FFFFFF">79%</text><rect x="270" y="44" width="261.0" height="18" rx="3" fill="#00B3FF"/><text x="537.0" y="59" font-size="15.8" font-weight="600" fill="#FFFFFF">90%</text><text x="262" y="100" font-size="15.8" fill="#EAF5FE" text-anchor="end">Garantía · control</text><rect x="270" y="78" width="232.0" height="18" rx="3" fill="#a8c2ec"/><text x="508.0" y="93" font-size="15.8" font-weight="600" fill="#FFFFFF">80%</text><rect x="270" y="98" width="255.2" height="18" rx="3" fill="#00B3FF"/><text x="531.2" y="113" font-size="15.8" font-weight="600" fill="#FFFFFF">88%</text><text x="262" y="154" font-size="15.8" fill="#EAF5FE" text-anchor="end">Alta y baja · tocados</text><rect x="270" y="132" width="234.9" height="18" rx="3" fill="#a8c2ec"/><text x="510.9" y="147" font-size="15.8" font-weight="600" fill="#FFFFFF">81%</text><rect x="270" y="152" width="269.7" height="18" rx="3" fill="#00B3FF"/><text x="545.7" y="167" font-size="15.8" font-weight="600" fill="#FFFFFF">93%</text><text x="262" y="208" font-size="15.8" fill="#EAF5FE" text-anchor="end">Alta y baja · sin cambios</text><rect x="270" y="186" width="249.4" height="18" rx="3" fill="#a8c2ec"/><text x="525.4" y="201" font-size="15.8" font-weight="600" fill="#FFFFFF">86%</text><rect x="270" y="206" width="252.3" height="18" rx="3" fill="#00B3FF"/><text x="528.3" y="221" font-size="15.8" font-weight="600" fill="#FFFFFF">87%</text></svg></div><div class="card bar y"><div class="k">Límite</div><p>Medido en dos familias. Las guías largas aún no superan a los artículos cortos: se dividen por tandas y midiendo.</p></div></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Índice de éxito</div><h2 data-a>Tres escalones, <span class="grad">lo medido y lo que es meta</span></h2><div class="card" style="margin-top:30px" data-a><table class="tb"><thead><tr><th>Indicador</th><th>Hoy</th><th>Buscador recomendado</th><th>Contenido corregido (meta)</th></tr></thead><tbody><tr><td>Primer resultado</td><td>85.5%</td><td>86.6–87.3%</td><td>≥ 90%</td></tr><tr><td>Top 10</td><td>97.2%</td><td>98.7%</td><td>≥ 99%</td></tr><tr><td>No vigentes</td><td>≈22%</td><td>0%</td><td>0%</td></tr><tr><td>Agente correcto</td><td>≈92%*</td><td>93–94%</td><td>≥ 95%</td></tr><tr><td>Incorrectas o sin respuesta</td><td>1–5%</td><td>1–4%</td><td>≤ 2%</td></tr></tbody></table></div><aside class="notes">*Estimado con A+; el agente actual no es medible en el entorno de pruebas. La meta es proyección a partir de los pilotos.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Límites</div><h2 data-a>Lo que la prueba <span class="grad">sí y no demuestra</span></h2><div class="grid g2" style="margin-top:34px" data-pop><div class="card"><p>• La opción A solo se midió en búsqueda.</p><p>• Juez automático a ciegas; falta calibrar con Betterware.</p><p>• 600 respuestas por opción: ±2 puntos.</p></div><div class="card"><p>• Contenido probado en dos familias.</p><p>• Consultas derivadas de los artículos.</p><p>• Nada cambió en producción.</p></div></div><aside class="notes"></aside></section>
+<section class="slide"><div class="eyebrow" data-a>Siguiente paso</div><h2 data-a>Para pasar a producción <span class="grad">necesitamos tu aprobación</span></h2><div class="grid g3" style="margin-top:40px" data-pop><div class="card bar"><div class="k">1</div><p>Crear el buscador recomendado en paralelo y probar en vista previa.</p></div><div class="card bar g"><div class="k">2</div><p>Apuntar el agente y activar citas, en borrador.</p></div><div class="card bar y"><div class="k">3</div><p>Corregir contenido por familias y medir cada una con este banco.</p></div></div><aside class="notes"></aside></section>
+<section class="slide cover"><div class="body" style="justify-content:center"><div class="eyebrow" data-a>Gracias</div><h1 class="cover-title">Mejor búsqueda,<br><span class="grad">mejores respuestas</span></h1></div><img class="astro" src="assets/img/agent-astro.png" alt="" style="position:absolute;right:150px;top:300px;width:470px;z-index:1"><aside class="notes">Cierre.</aside></section>
+</div>
+<div id="tip"></div>
+<div id="notes"><div class="nh"></div><div class="nb"></div></div>
+<script src="assets/gsap.min.js"></script>
+<script>
+(() => {
+const deck = document.getElementById('deck');
+const slides = Array.from(deck.querySelectorAll('.slide'));
+const total = slides.length;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still/.test(location.search) || !window.gsap;
+const pad = n => String(n).padStart(2, '0');
+if (RM) document.documentElement.classList.add('rm');
+
+function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080);
+  deck.style.transform = `translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+/* chrome: pill co-brand + número */
+slides.forEach((s, i) => {
+  const p = document.createElement('div'); p.className = 'pill';
+  p.innerHTML = '<img src="assets/img/betterware-logo.png" alt="Betterware" style="height:22px"><i></i><img src="assets/img/sf-logo.svg" alt="Salesforce">';
+  s.prepend(p);
+  const n = document.createElement('div'); n.className = 'snum'; n.textContent = `${pad(i+1)} / ${pad(total)}`; s.append(n);
+});
+
+/* notas del orador (tecla N) */
+const notes = document.getElementById('notes');
+function showNotes(){ const s = slides[cur], a = s.querySelector('aside.notes');
+  notes.querySelector('.nh').innerHTML = `<span>Notas del orador · diapositiva ${cur+1}</span><span>min ${''}</span>`;
+  notes.querySelector('.nb').textContent = a ? a.textContent : ''; }
+
+/* ---------- coreografía por diapositiva ---------- */
+function play(s){
+  if (RM) return;
+  if (s._tl) { s._tl.progress(1).kill(); }
+  const tl = gsap.timeline(); s._tl = tl;
+  if (s.dataset.anim === 'cover') {
+    const t = s.querySelector('.cover-title');
+    if (!t.dataset.split) { t.dataset.split = 1;
+      t.innerHTML = t.innerHTML.replace(/(<span class="grad">)(.*?)(<\/span>)/, (m, a, b, c) => b.split(' ').map(w => `<span class="w"><span class="grad wi">${w}</span></span>`).join(' '))
+        .replace(/^([^<]+)/, m => m.trim().split(' ').map(w => `<span class="w"><span class="wi">${w}</span></span>`).join(' ') + ' '); }
+    tl.from(t.querySelectorAll('.wi'), {yPercent:110, duration:1, stagger:.09, ease:'power4.out'}, .15)
+      .from(s.querySelector('.astro'), {x:120, y:40, rotation:8, opacity:0, duration:1.4, ease:'power3.out'}, .3);
+    gsap.to(s.querySelector('.astro'), {y:'-=16', duration:3.2, repeat:-1, yoyo:true, ease:'sine.inOut', delay:1.6});
+  }
+  if (s.dataset.anim === 'divider') {
+    tl.from(s.querySelector('.chap'), {scale:.6, opacity:0, duration:1.1, ease:'expo.out'}, 0)
+      .from(s.querySelector('.glow'), {scale:.4, opacity:0, duration:1.6, ease:'power2.out'}, 0);
+  }
+  if (s.dataset.anim === 'plan') {
+    tl.from(s.querySelector('.tl-line'), {scaleX:0, duration:1.4, ease:'power2.inOut'}, .3)
+      .from(s.querySelectorAll('.dot'), {scale:0, duration:.5, stagger:.3, ease:'back.out(3)'}, .4);
+  }
+  tl.from(s.querySelectorAll('[data-a]'), {y:30, opacity:0, duration:.7, stagger:.08, ease:'power3.out'}, .05);
+  s.querySelectorAll('[data-pop]').forEach(g => tl.from(g.children, {y:26, scale:.95, opacity:0, duration:.6, stagger:.08, ease:'back.out(1.6)'}, .25));
+  tl.from(s.querySelectorAll('.spk'), {scale:0, rotation:-70, opacity:0, duration:1, stagger:.12, ease:'back.out(2)'}, .2);
+  setTimeout(() => { if (s._tl === tl && tl.progress() < 1) tl.progress(1); }, 4500);
+}
+
+/* ---------- navegación ---------- */
+const progress = document.getElementById('progress');
+let cur = 0;
+function go(i){ i = Math.max(0, Math.min(total-1, i));
+  slides[cur].classList.remove('active'); cur = i; slides[cur].classList.add('active');
+  progress.style.width = `${(cur+1)/total*100}%`; history.replaceState(null, '', '#' + (cur+1)); play(slides[cur]);
+  if (notes.classList.contains('show')) showNotes(); }
+addEventListener('keydown', e => {
+  if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); go(cur+1); }
+  else if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); go(cur-1); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(total-1);
+  else if (e.key === 'n' || e.key === 'N') { notes.classList.toggle('show'); showNotes(); }
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); } });
+deck.addEventListener('click', e => { if (e.target.closest('a,button,.no-advance,.pn,.sa,.qz') || getSelection().toString()) return;
+  (e.clientX < innerWidth * .25) ? go(cur-1) : go(cur+1); });
+cur = Math.max(0, Math.min(total-1, (parseInt(location.hash.slice(1)) || 1) - 1));
+slides[cur].classList.add('active'); go(cur);
+})();
+
+</script>
+</body>
+</html>

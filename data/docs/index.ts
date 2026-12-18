@@ -60,6 +60,16 @@ const BETTERWARE_DOCS: DocEntry[] = [
     visibleTo: ["Salesforce", "Partner", "Client"],
   },
   {
+    slug: "knowledge-estrategia-slides",
+    label: "Estrategia de Knowledge · Presentación (versión slides)",
+    description:
+      "La misma presentación en formato de slides para proyectar: flechas para avanzar, F pantalla completa y N notas del orador.",
+    url: "/Customers/Betterware/files/knowledge-estrategia-2026-12-18/index.html",
+    category: "Técnico",
+    icon: "🖥️",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
     slug: "directorio-acciones-betty",
     label: "Directorio de acciones de Betty",
     description:
