@@ -14,6 +14,8 @@ export type ProtectedFile = {
 
 const BETTERWARE_SEGUIMIENTO_ROLES: readonly PortalRole[] = ["Salesforce", "Client"];
 
+const BETTERWARE_KNOWLEDGE_ROLES: readonly PortalRole[] = ["Salesforce", "Partner", "Client"];
+
 export const PROTECTED_FILES: Record<string, ProtectedFile> = {
   "betterware-directorio-acciones-pdf": {
     slug: "betterware",
@@ -39,5 +41,20 @@ export const PROTECTED_FILES: Record<string, ProtectedFile> = {
     slug: "betterware",
     title: "FDE_Seguimiento_Betty_Consolidado_XLSX",
     roles: BETTERWARE_SEGUIMIENTO_ROLES,
+  },
+  "betterware-knowledge-estrategia-informe-pdf": {
+    slug: "betterware",
+    title: "FDE_Knowledge_Estrategia_Informe_PDF",
+    roles: BETTERWARE_KNOWLEDGE_ROLES,
+  },
+  "betterware-knowledge-estrategia-resumen-pdf": {
+    slug: "betterware",
+    title: "FDE_Knowledge_Estrategia_Resumen_PDF",
+    roles: BETTERWARE_KNOWLEDGE_ROLES,
+  },
+  "betterware-knowledge-estrategia-deck-pdf": {
+    slug: "betterware",
+    title: "FDE_Knowledge_Estrategia_Deck_PDF",
+    roles: BETTERWARE_KNOWLEDGE_ROLES,
   },
 };

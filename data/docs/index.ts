@@ -30,6 +30,36 @@ export const CATEGORY_ORDER: DocCategory[] = [
 // ----------------------------------------------------------------------------
 const BETTERWARE_DOCS: DocEntry[] = [
   {
+    slug: "knowledge-estrategia-informe",
+    label: "Estrategia de Knowledge · Informe",
+    description:
+      "Resultado de las pruebas comparativas de búsqueda y agente (19,128 búsquedas y 2,400 respuestas): qué buscador usar, qué artículos ajustar y a qué nivel de acierto aspirar.",
+    url: "/api/portal/files/betterware-knowledge-estrategia-informe-pdf",
+    category: "Técnico",
+    icon: "📘",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
+    slug: "knowledge-estrategia-resumen",
+    label: "Estrategia de Knowledge · Resumen de una página",
+    description:
+      "La recomendación en una página: buscador, solución, artículos a ajustar e índice de éxito.",
+    url: "/api/portal/files/betterware-knowledge-estrategia-resumen-pdf",
+    category: "Técnico",
+    icon: "📄",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
+    slug: "knowledge-estrategia-deck",
+    label: "Estrategia de Knowledge · Presentación",
+    description:
+      "Presentación del resultado y la recomendación de Knowledge para Betty.",
+    url: "/api/portal/files/betterware-knowledge-estrategia-deck-pdf",
+    category: "Técnico",
+    icon: "🎞️",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
     slug: "directorio-acciones-betty",
     label: "Directorio de acciones de Betty",
     description:
