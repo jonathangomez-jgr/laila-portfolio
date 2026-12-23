@@ -70,6 +70,16 @@ const BETTERWARE_DOCS: DocEntry[] = [
     visibleTo: ["Salesforce", "Partner", "Client"],
   },
   {
+    slug: "knowledge-seguimiento-slides",
+    label: "Knowledge · Seguimiento: resultados del escenario C y limpieza de artículos (slides)",
+    description:
+      "Presentación de cierre que da seguimiento a la estrategia de Knowledge: resultados de las pruebas sobre la configuración del Partner, reparto de acciones sobre los artículos y decisiones pendientes. Flechas para avanzar, F pantalla completa y N notas del orador.",
+    url: "/Customers/Betterware/files/knowledge-seguimiento-2026-12-23/index.html",
+    category: "Técnico",
+    icon: "🖥️",
+    visibleTo: ["Salesforce", "Partner", "Client"],
+  },
+  {
     slug: "directorio-acciones-betty",
     label: "Directorio de acciones de Betty",
     description:

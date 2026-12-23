@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Betty FDE · Knowledge · Seguimiento · 23 de diciembre de 2026</title>
+<style>
+@font-face{font-family:"Avant Garde for Salesforce";src:url(assets/fonts/AvantGardeForSalesforceW05-Dm.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Light.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Semibold.woff) format("woff");font-weight:600;font-display:swap}
+@font-face{font-family:"Salesforce Sans";src:url(assets/fonts/SalesforceSans-Bold.woff) format("woff");font-weight:700;font-display:swap}
+
+/* ===== THEME: salesforce-brand (Sacred palette) — copied from the engine theme, do not invent hex ===== */
+:root{
+  --ink:#001E5B;--ink2:#052663;--ink3:#0a2f74;--ink4:#103a86;
+  --line:#1c3f80;--line2:#2b4f95;
+  --text:#EAF5FE;--muted:#a8c2ec;--faint:#7592c4;
+  --accent:#00B3FF;--accent-soft:#90D0FE;--accent-dim:rgba(0,179,255,.14);
+  --electric:#066AFE;--electric-2:#022AC0;
+  --good:#04E1CB;--good-dim:rgba(4,225,203,.14);--warn:#FCC003;--warn-dim:rgba(252,192,3,.14);
+  --pink:#FF538A;--pink-dim:rgba(255,83,138,.14);--violet:#D17DFE;--violet-dim:rgba(209,125,254,.14);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --display:"Avant Garde for Salesforce","Salesforce Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Salesforce Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* chart series in stack order def,esc,aba,amb — validated with dataviz validate_palette.js on surface #052663 (dark): ALL CHECKS PASS; Not set = neutral gray + hatch (no data) */
+  --c-def:#199e70;--c-amb:#3987e5;--c-esc:#9085e9;--c-aba:#d95926;--c-not:#4a6396;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#000f33;font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ===== fixed 1920x1080 canvas, scaled to fit ===== */
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 82% 2%, rgba(0,179,255,.18), transparent 46%),
+    radial-gradient(120% 120% at 6% 104%, rgba(6,106,254,.22), transparent 54%),
+    radial-gradient(150% 120% at 50% 42%, #062a75 0%, #001E5B 62%, #001542 100%)}
+.progress{position:absolute;top:0;left:0;height:5px;z-index:50;background:linear-gradient(90deg,var(--accent),var(--electric),var(--good));box-shadow:0 0 14px rgba(0,179,255,.6);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+
+.slide{position:absolute;inset:0;padding:92px 120px 134px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.active{opacity:1;visibility:visible;transition:opacity .45s ease}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(144,208,254,.07) 1px,transparent 1.5px);background-size:34px 34px}
+.slide>*{position:relative;z-index:1}
+
+/* chrome */
+.pill{position:absolute!important;top:34px;right:44px;z-index:6;display:flex;align-items:center;gap:16px;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 26px rgba(0,10,40,.35)}
+.pill img.jafra{height:24px}
+.pill i{width:1px;height:24px;background:#c9d3e2}
+.pill img{height:26px;display:block}
+.snum{position:absolute!important;bottom:34px;right:48px;font-size:15px;letter-spacing:.16em;color:var(--faint);font-weight:600}
+.src{position:absolute!important;bottom:28px;left:120px;right:250px;font-size:15px;color:#9db4dc;line-height:1.38;border-top:1px solid rgba(144,208,254,.18);padding-top:8px}
+.src::before{content:"Fuente · ";font-weight:700;color:var(--accent-soft)}
+.eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-soft);padding:8px 16px;border-radius:999px;background:var(--accent-dim);border:1px solid rgba(0,179,255,.3);margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.eyebrow.pk{color:#ff8db1;background:var(--pink-dim);border-color:rgba(255,83,138,.35)}
+.eyebrow.gd{color:var(--good);background:var(--good-dim);border-color:rgba(4,225,203,.35)}
+.eyebrow.yl{color:var(--warn);background:var(--warn-dim);border-color:rgba(252,192,3,.35)}
+
+h1{font-family:var(--display);font-weight:600;font-size:104px;line-height:1.02;letter-spacing:-.025em}
+h2{font-family:var(--display);font-weight:600;font-size:58px;line-height:1.08;letter-spacing:-.02em;max-width:1500px}
+h3{font-size:27px;font-weight:700;line-height:1.25;color:#fff}
+p,li{font-size:23px;line-height:1.5;color:var(--muted)}
+b,strong{color:#fff;font-weight:700}
+.lede{font-size:27px;line-height:1.45;color:var(--muted);max-width:1300px;margin-top:18px}
+.mono{font-family:var(--mono)}
+.grad{background:linear-gradient(92deg,#90D0FE,#00B3FF 40%,#04E1CB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body{flex:1;display:flex;flex-direction:column;min-height:0}
+
+/* cards */
+.card{position:relative;background:rgba(10,47,116,.62);border:1px solid var(--line2);border-radius:22px;padding:28px 30px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,8,32,.35);overflow:hidden}
+.card.bar::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--accent),var(--electric))}
+.card.bar.g::before{background:linear-gradient(90deg,var(--good),var(--accent))}
+.card.bar.y::before{background:linear-gradient(90deg,var(--warn),#ff9f45)}
+.card.bar.p::before{background:linear-gradient(90deg,var(--pink),var(--violet))}
+.card.bar.v::before{background:linear-gradient(90deg,var(--violet),var(--electric))}
+.card .k{font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:10px}
+.card p{font-size:21px}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+/* evidence level chips */
+.lv{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 9px;border-radius:8px;font-size:15px;font-weight:700;font-family:var(--mono);margin-right:10px;vertical-align:3px}
+.lv.A{background:rgba(0,179,255,.18);color:var(--accent-soft);border:1px solid rgba(0,179,255,.45)}
+.lv.B{background:var(--violet-dim);color:#e3b6ff;border:1px solid rgba(209,125,254,.45)}
+.lv.C{background:var(--warn-dim);color:var(--warn);border:1px solid rgba(252,192,3,.45)}
+
+/* session buttons */
+.ses{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(144,208,254,.4);color:#fff;text-decoration:none;font-size:17px;font-weight:600;transition:background .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ses:hover{background:rgba(0,179,255,.22);transform:translateY(-3px)}
+.ses .id{font-family:var(--mono);font-size:14px;color:var(--accent-soft);font-weight:500}
+.ses::after{content:"↗";color:var(--accent)}
+.sesrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+/* status (always icon + label) */
+.st{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;font-size:15.5px;font-weight:700;white-space:nowrap;border:1px solid}
+.st.ok{color:var(--good);background:var(--good-dim);border-color:rgba(4,225,203,.4)}
+.st.mid{color:var(--warn);background:var(--warn-dim);border-color:rgba(252,192,3,.4)}
+.st.no{color:#ff8db1;background:var(--pink-dim);border-color:rgba(255,83,138,.4)}
+
+/* sparkles: edges only */
+.spk{position:absolute!important;z-index:2;pointer-events:none;width:56px;height:auto}
+/* big stat */
+.big{font-family:var(--display);font-weight:600;font-size:120px;line-height:.95;letter-spacing:-.03em;color:#fff}
+.big.md{font-size:84px}
+.big small{font-size:.42em;color:var(--accent-soft);letter-spacing:0}
+
+/* dividers */
+.divider{justify-content:center;align-items:flex-start;background:radial-gradient(1200px 820px at 70% 30%,#0b3a8f 0%,#001E5B 55%,#000f33 100%)}
+.divider::after{background-image:linear-gradient(rgba(0,179,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,179,255,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(1100px 760px at 60% 45%,#000 0%,transparent 75%);mask-image:radial-gradient(1100px 760px at 60% 45%,#000 0%,transparent 75%)}
+.divider .glow{position:absolute;width:900px;height:900px;right:-120px;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,rgba(0,179,255,.28),transparent 64%);filter:blur(10px);z-index:0}
+.divider.pk .glow{background:radial-gradient(circle,rgba(255,83,138,.24),transparent 64%)}
+.divider.gd .glow{background:radial-gradient(circle,rgba(4,225,203,.22),transparent 64%)}
+.divider .chap{font-family:var(--display);font-size:260px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(144,208,254,.55);margin-bottom:30px}
+.divider h2{font-size:96px;max-width:1680px}
+.divider .lede{font-size:30px}
+
+/* tooltip */
+#tip{position:fixed;z-index:100;pointer-events:none;background:#fff;color:#001E5B;font-size:15px;font-weight:600;padding:8px 12px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;transition:opacity .12s;white-space:nowrap}
+#tip b{color:#001E5B}
+svg text{font-family:var(--sans)}
+.chart{width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:22px;font-size:17px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+
+/* tables */
+table.tb{width:100%;border-collapse:separate;border-spacing:0;font-size:18px;background:rgba(5,38,99,.7);border:1px solid var(--line2);border-radius:18px;overflow:hidden}
+.tb th{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);text-align:left;padding:13px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line2);font-weight:700}
+.tb td{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted);line-height:1.32;vertical-align:middle}
+.tb td:first-child{color:#fff;font-weight:700}
+.tb tr:last-child td{border-bottom:none}
+.sem{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:10px;vertical-align:-1px;flex-shrink:0}.sem.g{background:var(--good)}.sem.y{background:var(--warn)}.sem.r{background:var(--pink)}.sm18 td{padding:7px 14px}tr.rg td{background:rgba(4,225,203,.05)}tr.ry td{background:rgba(252,192,3,.06)}tr.rr td{background:rgba(255,83,138,.08)}.pn{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--pink-dim);color:#ff8db1;border:1px solid rgba(255,83,138,.4)}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:7px;background:var(--accent-dim);color:var(--accent-soft);white-space:nowrap}
+
+/* finding layout */
+.fhead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.fnum{font-family:var(--display);font-size:30px;color:var(--accent);letter-spacing:.04em}
+.fcols{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:30px;flex:1;min-height:0}
+.fcols .card h3{margin-bottom:12px}
+.fcols ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+.fcols li{font-size:22.5px;line-height:1.42}
+.gate{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:16px;background:rgba(4,225,203,.1);border:1px solid rgba(4,225,203,.4);font-size:19px;color:#d9fffa}
+.gate .gk{font-family:var(--mono);font-weight:700;color:var(--good);font-size:18px;white-space:nowrap}
+.why{margin-top:22px;padding:18px 22px;border-radius:14px;background:rgba(0,179,255,.08);border-left:4px solid var(--accent)}
+.why .k{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:6px}
+.why p{font-size:22px;color:var(--text);line-height:1.45}
+.fcols>div:last-child>.card{flex:1;display:flex;flex-direction:column}
+.fcols>div:last-child>.card p{font-size:22.5px!important;line-height:1.5}
+.fcols>div:last-child .v41{margin-top:auto}
+.v41{font-size:20.5px;line-height:1.45;color:var(--muted);padding:14px 18px;border-radius:14px;background:rgba(209,125,254,.08);border:1px solid rgba(209,125,254,.3);margin-top:14px}
+.v41 b{color:#e9c8ff}
+
+.rm .slide{transition:none!important}
+.cover-title .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}.cover-title .wi{display:inline-block}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ===== extras de esta sesión ===== */
+.det{color:var(--accent)}.prob{color:var(--pink)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:700;border:1px solid;white-space:nowrap}
+.chip.d{color:var(--accent-soft);background:var(--accent-dim);border-color:rgba(0,179,255,.45)}
+.chip.p{color:#ff8db1;background:var(--pink-dim);border-color:rgba(255,83,138,.45)}
+.chip.b{color:#e3b6ff;background:var(--violet-dim);border-color:rgba(209,125,254,.45)}
+.chip.g{color:var(--good);background:var(--good-dim);border-color:rgba(4,225,203,.4)}
+.chip.y{color:var(--warn);background:var(--warn-dim);border-color:rgba(252,192,3,.4)}
+.btn{font-family:var(--sans);font-size:20px;font-weight:700;color:#fff;background:linear-gradient(92deg,var(--electric),var(--accent));border:0;border-radius:999px;padding:14px 28px;cursor:pointer;box-shadow:0 10px 26px rgba(0,100,255,.35);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,140,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(144,208,254,.4);box-shadow:none}
+.btn.sm{font-size:17px;padding:10px 20px}
+.code{font-family:var(--mono);font-size:18px;line-height:1.55;color:#cfe4ff;background:rgba(0,15,51,.7);border:1px solid var(--line2);border-radius:14px;padding:16px 20px;white-space:pre-wrap}
+.code .kw{color:#ff8db1}.code .vr{color:var(--good)}.code .cm{color:var(--faint)}
+.quote{border-left:4px solid var(--accent);padding:6px 0 6px 22px;font-size:25px;line-height:1.45;color:var(--text);font-style:italic}
+.quote small{display:block;margin-top:8px;font-style:normal;font-size:16px;color:var(--faint);letter-spacing:.04em}
+
+/* simulador A/B */
+.trial{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+.trial .t{height:58px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:background .2s}
+.t.ok{background:var(--good-dim);border-color:rgba(4,225,203,.5)}
+.t.bad{background:var(--pink-dim);border-color:rgba(255,83,138,.55)}
+.t.mid{background:var(--warn-dim);border-color:rgba(252,192,3,.5)}
+.t.alt{background:var(--violet-dim);border-color:rgba(209,125,254,.5)}
+.score{font-family:var(--display);font-size:64px;line-height:1}
+.score small{font-size:.38em;color:var(--accent-soft)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;position:relative;margin-top:40px}
+.pipe::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--pink),var(--accent));opacity:.55}
+.pn{position:relative;font-family:var(--sans);text-align:center;color:#fff;background:rgba(10,47,116,.7);border:2px solid var(--line2);border-radius:20px;padding:84px 12px 20px;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+.pn .bubble{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:28px;color:#001E5B;background:var(--accent);box-shadow:0 0 0 8px rgba(0,179,255,.18)}
+.pn.p .bubble{background:var(--pink);box-shadow:0 0 0 8px rgba(255,83,138,.2)}
+.pn:hover{transform:translateY(-5px)}
+.pn.on{border-color:#fff;background:rgba(6,106,254,.4)}
+.pn.p.on{background:rgba(255,83,138,.28)}
+.pn h3{font-size:20px;line-height:1.2}
+.pn span{display:block;margin-top:8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent-soft)}
+.pn.p span{color:#ff8db1}
+
+/* mapa de subagentes */
+.smap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.sa{font-family:var(--sans);text-align:left;color:#fff;background:rgba(10,47,116,.62);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;cursor:pointer;font-size:19px;font-weight:700;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+.sa small{display:block;font-size:14px;font-weight:400;color:var(--muted);margin-top:3px}
+.sa:hover{transform:translateY(-4px);border-color:var(--accent)}
+.sa.on{border-color:#fff;background:rgba(6,106,254,.45)}
+.sa.star{border-color:rgba(252,192,3,.6)}
+
+/* interruptor */
+.sw{display:inline-flex;align-items:center;gap:16px;cursor:pointer;background:none;border:0;color:#fff;font-family:var(--sans);font-size:22px;font-weight:700}
+.sw i{width:78px;height:42px;border-radius:999px;background:#334a7d;position:relative;transition:background .25s;flex-shrink:0}
+.sw i::after{content:"";position:absolute;top:5px;left:5px;width:32px;height:32px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sw.on i{background:var(--good)}.sw.on i::after{transform:translateX(36px)}
+.tool{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 20px;border-radius:14px;border:1px solid var(--line2);margin-top:12px;transition:all .35s}
+.tool b{font-family:var(--mono);font-size:19px}
+.tool .cond{font-family:var(--mono);font-size:15px;color:var(--faint)}
+.tool.on{background:var(--good-dim);border-color:rgba(4,225,203,.55)}
+.tool.off{opacity:.38;background:rgba(255,255,255,.02)}
+.vrow{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:12px;background:rgba(0,15,51,.55);border:1px solid var(--line);margin-top:10px;font-size:19px}
+.vrow .nm{font-family:var(--mono);color:var(--good)}
+.vrow .vl{font-family:var(--mono);color:#fff;font-weight:700}
+.vrow small{display:block;font-size:14px;color:var(--faint);font-family:var(--sans)}
+
+/* quiz */
+.qz{font-family:var(--sans);text-align:left;color:#fff;background:rgba(10,47,116,.62);border:1px solid var(--line2);border-radius:20px;padding:22px 26px;cursor:pointer;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
+.qz:hover{transform:translateY(-4px)}
+.qz h3{font-size:23px;line-height:1.3}
+.qz .hint{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-soft);font-weight:700}
+.qz .ans{display:none;font-size:18px;line-height:1.4;color:var(--muted);margin-top:10px}
+.qz.open{cursor:default}
+.qz.open .ans{display:block}
+.qz.open .hint{display:none}
+.qz.open.llm{border-color:rgba(255,83,138,.6);background:rgba(255,83,138,.1)}
+.qz.open.cod{border-color:rgba(0,179,255,.6);background:rgba(0,179,255,.1)}
+.qz.open.amb{border-color:rgba(209,125,254,.6);background:rgba(209,125,254,.1)}
+
+/* notas del orador */
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:90;background:rgba(0,10,40,.96);border-top:2px solid var(--accent);padding:18px 40px 22px;display:none;max-height:38vh;overflow:auto}
+#notes.show{display:block}
+#notes .nh{display:flex;justify-content:space-between;gap:20px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent-soft);margin-bottom:8px}
+#notes .nb{font-size:19px;line-height:1.55;color:#eaf5fe;max-width:1500px}
+aside.notes{display:none}
+.hl{background:linear-gradient(transparent 62%,rgba(0,179,255,.35) 0)}
+.big2{font-family:var(--display);font-weight:600;font-size:150px;line-height:.95;letter-spacing:-.03em}
+.stat .lb{font-size:19px;line-height:1.35;margin-top:10px;color:var(--muted)}
+
+.card p{font-size:25px}.card h3{font-size:30px}.tb{font-size:23px}.tb td{padding:18px 20px}.tb th{font-size:15px}.why p{font-size:25px}.lede{font-size:26px!important}
+.tb.compact td{padding-top:11px;padding-bottom:11px}
+.tb.compact th{padding-top:12px;padding-bottom:12px}
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="progress" id="progress"></div>
+<section class="slide cover" data-anim="cover"><img class="spk" src="assets/img/sp-pink.png" alt="" style="left:54px;top:170px;width:88px"><img class="spk" src="assets/img/sp-yellow.png" alt="" style="left:96px;bottom:150px;width:40px"><img class="spk" src="assets/img/sp-green.png" alt="" style="right:64px;bottom:120px;width:60px"><div class="body" style="justify-content:center"><div class="eyebrow" data-a>Betterware × Salesforce · Knowledge · Seguimiento · 23 de diciembre</div><h1 class="cover-title" style="max-width:1300px">Knowledge:<br><span class="grad">lo confirmado y lo que sigue</span></h1></div><img class="astro" src="assets/img/agent-astro.png" alt="" style="position:absolute;right:150px;top:300px;width:470px;z-index:1"><aside class="notes">Seguimiento de la presentación del 18 de diciembre. Aquí cerramos: qué confirmaron las pruebas sobre la configuración del Partner y qué hay que hacer con los artículos.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Resumen</div><h2 data-a>Búsqueda y plantilla validadas; <span class="grad">el ruteo de la v33 por ajustar</span></h2><div class="grid g4" style="margin-top:44px" data-pop><div class="card bar "><div class="k">Respuestas correctas</div><div class="big md" style="font-size:72px">79%</div><p style="margin-top:10px">Con la configuración del Partner, contra 68% del control.</p></div><div class="card bar g"><div class="k">Datos inventados</div><div class="big md" style="font-size:72px">3%</div><p style="margin-top:10px">Contra 10% del control: el agente deja de agregar lo que el artículo no dice.</p></div><div class="card bar y"><div class="k">Primer lugar en búsqueda</div><div class="big md" style="font-size:72px">86.6%</div><p style="margin-top:10px">El índice del Partner devuelve lo mismo que el nuestro (86.6%).</p></div><div class="card bar p"><div class="k">Artículos con alguna acción</div><div class="big md" style="font-size:72px">812</div><p style="margin-top:10px">de 815, con 2,061 acciones repartidas entre el Partner y Betterware.</p></div></div><aside class="notes">Tres mensajes: búsqueda y plantilla del Partner igualan a las nuestras; la v33 tiene un ajuste de ruteo en garantía; y el siguiente salto es de contenido.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Qué cambió desde el 18 de diciembre</div><h2 data-a>El Partner replicó el escenario C <span class="grad">en su propia sandbox</span></h2><div class="grid g2" style="margin-top:34px" data-pop><div class="card"><table class="tb"><thead><tr><th>Pieza</th><th>Nuestra prueba (18-dic)</th><th>Réplica del Partner (22-dic)</th></tr></thead><tbody><tr><td>Índice</td><td>KA_KnowledgeBetterware_V2_FDE</td><td>KA_Knowledge_C</td></tr><tr><td>Recuperador</td><td>FDE_Retr_C</td><td>BW_Knowledge_Retr_C</td></tr><tr><td>Plantilla</td><td>FDE_Knowledge_Answer_C</td><td>BW_Knowledge_Answer_C</td></tr><tr><td>Agente</td><td>Copia con la acción nueva (v2)</td><td>BW_AGENT_PROD27 v33</td></tr></tbody></table></div><div class="card bar"><div class="k">Cómo lo probamos</div><p>Las <b>mismas 600 consultas</b> sobre tres versiones: el control, nuestro escenario C y el del Partner.</p><p style="margin-top:14px">Respuestas calificadas <b>a ciegas</b>, todas en los mismos lotes y con las mismas reglas.</p><p style="margin-top:14px">En paralelo, <b>4,782 consultas</b> de búsqueda sobre seis opciones.</p><p style="margin-top:14px">Nada en producción.</p></div></div><aside class="notes">El Partner siguió la guía de transferencia componente por componente; todo se creó nuevo y en paralelo.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Agente</div><h2 data-a>En respuestas, la réplica del Partner <span class="grad">rinde como la nuestra</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><div class="k">Respuestas correctas (%)</div><svg viewBox="0 0 560 294" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="SF Sans,Salesforce Sans,sans-serif"><rect x="69.1" y="101.5" width="105.2" height="158.5" rx="3" fill="#a8c2ec"/><text x="121.7" y="95.5" font-size="17" text-anchor="middle" fill="#FFFFFF" font-weight="600">68.3</text><text x="121.7" y="282" font-size="15" text-anchor="middle" fill="#a8c2ec">Control</text><rect x="244.4" y="81.0" width="105.2" height="179.0" rx="3" fill="#00B3FF"/><text x="297.0" y="75.0" font-size="17" text-anchor="middle" fill="#FFFFFF" font-weight="600">77.2</text><text x="297.0" y="282" font-size="15" text-anchor="middle" fill="#a8c2ec">Nuestro C</text><rect x="419.7" y="76.3" width="105.2" height="183.7" rx="3" fill="#04E1CB"/><text x="472.3" y="70.3" font-size="17" text-anchor="middle" fill="#FFFFFF" font-weight="600">79.2</text><text x="472.3" y="282" font-size="15" text-anchor="middle" fill="#a8c2ec">C del Partner</text></svg></div><div class="card bar"><div class="k">Cómo leerlo</div><p>Las dos versiones del escenario C superan al control con claridad.</p><p style="margin-top:14px">Entre la nuestra y la del Partner hay <b>2 puntos</b> de diferencia, que no es significativa.</p><p style="margin-top:14px">Las respuestas con datos inventados bajan de <b>9.8% a 3.2%</b>.</p><p style='margin-top:14px'>Un matiz: la v33 pasa con un ejecutivo en <b>13 consultas</b>; nuestra versión, en <b>6</b>.</p></div></div><aside class="notes">Con las reglas del juez de esta corrida; no se comparan con los porcentajes del 18 de diciembre.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Dónde falla todavía</div><h2 data-a>Lo que falta en las respuestas <span class="grad">es sobre todo contenido</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><div class="k">Correctas por tipo de consulta</div><table class="tb"><thead><tr><th>Tipo</th><th>Control</th><th>Nuestro C</th><th>C del Partner</th></tr></thead><tbody><tr><td>Título tal cual</td><td>67%</td><td>75%</td><td>82%</td></tr><tr><td>Pregunta del artículo</td><td>72%</td><td>90%</td><td>89%</td></tr><tr><td>Lenguaje natural</td><td>68%</td><td>81%</td><td>79%</td></tr><tr><td>Palabras clave</td><td>65%</td><td>67%</td><td>69%</td></tr><tr><td>Escrito rápido, con errores</td><td>73%</td><td>81%</td><td>82%</td></tr><tr><td>Situación larga</td><td>65%</td><td>69%</td><td>74%</td></tr></tbody></table></div><div class="card bar y"><div class="k">Qué indica</div><p>Entre <b>9% y 11%</b> de las consultas termina en «sin respuesta» en las tres versiones.</p><p style="margin-top:14px">Las consultas largas y las de palabras clave son las más débiles: <b>65% a 74%</b>.</p><p style="margin-top:14px">En ambos casos el artículo no existe o no responde lo que se pregunta: es un tema de <b>contenido</b>.</p></div></div><aside class="notes">Esto conecta con el plan de limpieza de artículos.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Pruebas complementarias</div><h2 data-a>Testing Center: <span class="grad">la v33 manda garantías a Escalation</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><div class="k">Casos con diferencia real · aciertos en 4 corridas</div><table class="tb"><thead><tr><th>Caso</th><th>v32</th><th>v33</th></tr></thead><tbody><tr><td>Regresión 60 · garantía de 90 días</td><td>4/4</td><td>0/4</td></tr><tr><td>Regresión 14 · devolución por garantía</td><td>3/4</td><td>1/4</td></tr><tr><td>Regresión 53 · crédito de las 2 primeras semanas</td><td>3/4</td><td>1/4</td></tr><tr><td>Ruteo 9</td><td>4/4</td><td>0/4</td></tr><tr><td>Mejoran en la v33: círculo de círculos (1/4 → 4/4) y códigos de contraseña (0/4 → 3/4)</td><td></td><td></td></tr></tbody></table></div><div class="card bar p"><div class="k">Causa y riesgo</div><p>Las trazas muestran que la v33 envía las preguntas de garantía al tema de escalamiento <b>antes de llegar a Knowledge</b>. El recuperador, ejecutado directo, sí devuelve el artículo correcto: no es un tema de búsqueda.</p><p style="margin-top:14px">Las instrucciones de temas difieren en unas <b>137 líneas</b> de la v32 y falta revisarlas.</p><p style="margin-top:14px">Si la v33 sigue activa, las garantías pueden escalarse a un agente humano en vez de responderse con el artículo.</p></div></div><aside class="notes">Pruebas del equipo en el Testing Center del Partner: suites de 72, 18 y 10 casos, 4 corridas por versión. En Sin respuesta la v33 mejora de 6 a 8 aciertos a 8 a 10.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Búsqueda</div><h2 data-a>El índice del Partner devuelve <span class="grad">lo mismo que el nuestro</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><div class="k">4,782 consultas · artículo esperado en…</div><table class="tb"><thead><tr><th>Opción</th><th>Primer lugar</th><th>Top 3</th><th>Top 10</th></tr></thead><tbody><tr><td>Partner actual (A)</td><td>85.5%</td><td>95.7%</td><td>97.2%</td></tr><tr><td>Escenario C nuestro (C)</td><td>86.6%</td><td>96.0%</td><td>98.7%</td></tr><tr><td>Escenario C del Partner · SQL de la guía (K)</td><td>86.6%</td><td>96.0%</td><td>98.7%</td></tr><tr><td>Escenario C del Partner · recuperador exacto (KP)</td><td>86.3%</td><td>96.0%</td><td>98.6%</td></tr></tbody></table></div><div class="card bar g"><div class="k">Cómo leerlo</div><p>Con el SQL de la guía, el índice del Partner da <b>exactamente los mismos resultados</b> que el nuestro.</p><p style="margin-top:14px">Con su recuperador exacto queda a <b>0.3 puntos</b>, dentro del margen.</p><p style="margin-top:14px">Hoy, <b>22%</b> de los resultados sin filtros son borradores o archivados; con filtros, ninguno.</p></div></div><aside class="notes">A es la configuración actual del Partner; C es la nuestra; K y KP son las dos formas de la réplica.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Contenido</div><h2 data-a>De 319 artículos a casi <span class="grad">toda la base</span></h2><div class="grid g4" style="margin-top:44px" data-pop><div class="card bar "><div class="k">Ajuste estructural</div><div class="big md" style="font-size:72px">319</div><p style="margin-top:10px">Fusionar, dividir, diferenciar, títulos y datos. Lo que ya vimos el 18-dic.</p></div><div class="card bar g"><div class="k">Formato</div><div class="big md" style="font-size:72px">746</div><p style="margin-top:10px">Respuestas guardadas como texto corrido: se les da estructura con las mismas palabras.</p></div><div class="card bar y"><div class="k">Variantes de pregunta</div><div class="big md" style="font-size:72px">698</div><p style="margin-top:10px">Otras formas de preguntar lo mismo para que el agente encuentre el artículo.</p></div><div class="card bar p"><div class="k">Con alguna acción</div><div class="big md" style="font-size:72px">812</div><p style="margin-top:10px">de 815 artículos. Solo 3 no requieren nada.</p></div></div><div class="why" data-a><div class="k">Qué cambió</div><p>Sumamos el formato y las variantes de pregunta porque limpiar la base implica a casi todos los artículos. La mayoría es trabajo de forma que no cambia el contenido.</p></div><aside class="notes">En el 18-dic eran 319 artículos con ajuste estructural; el formato y las variantes ya estaban como indicadores y ahora son acciones.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Quién asume qué</div><h2 data-a>Tres responsables, <span class="grad">un solo objetivo</span></h2><div class="grid g3" style="margin-top:34px" data-pop><div class="card bar g"><div class="k">Partner · autónomo</div><div class="big md" style="font-size:72px">810</div><p style="margin-top:10px"><b>749 artículos.</b> Solo cambia la forma: formato, restos de herramientas, resúmenes con lo que ya dice la respuesta.</p></div><div class="card bar"><div class="k">Partner · con aprobación</div><div class="big md" style="font-size:72px">1,099</div><p style="margin-top:10px"><b>735 artículos.</b> El Partner redacta y ejecuta; Betterware aprueba por lote: títulos, respuestas digitales, fusiones, divisiones, variantes.</p></div><div class="card bar y"><div class="k">Solo Betterware</div><div class="big md" style="font-size:72px">152</div><p style="margin-top:10px"><b>147 artículos.</b> El dato es del cliente: respuestas incompletas, fechas, teléfonos, contradicciones, términos.</p></div></div><aside class="notes">Un artículo puede tener acciones de varios responsables; lo autónomo no espera a lo demás.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Ejemplos reales</div><h2 data-a>Qué se ve <span class="grad">en cada caso</span></h2><div class="grid g3" style="margin-top:34px" data-pop><div class="card bar g"><div class="k">Autónomo · formato</div><h3>000001213</h3><p style="margin-top:10px">«La corrección de Invitado debe solicitarse: ✅ En la misma semana… ✅ Antes del viernes…» llega como texto corrido; se estructura con lista y subtítulo, <b>sin cambiar una palabra</b>.</p></div><div class="card bar"><div class="k">Con aprobación · título</div><h3>000001238</h3><p style="margin-top:10px">«Corrección de Invitado» pasa a <b>«¿Cómo corregir la relación entre un nuevo Asociado y su Invitador?»</b>; Betterware aprueba la tabla de la familia.</p></div><div class="card bar y"><div class="k">Betterware · contradicción</div><h3>000001808 y 000001820</h3><p style="margin-top:10px">Para el mismo rango de Asociados Nuevos, uno ofrece <b>30,000 / 60,000 / 120,000 PB</b> y el otro <b>50,000 / 100,000 / 200,000 PB</b>. Solo Betterware dice cuál es el vigente.</p></div></div><aside class="notes">Los ejemplos salen de artículos reales de la Knowledge de producción.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Lo que necesitamos de Betterware</div><h2 data-a>Pocas decisiones <span class="grad">desbloquean mucho trabajo</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><table class="tb"><thead><tr><th>Decisión</th><th>Piezas</th></tr></thead><tbody><tr><td>Política de la versión en inglés</td><td>192</td></tr><tr><td>Datos en contradicción</td><td>7</td></tr><tr><td>Respuestas cortas o vacías</td><td>93</td></tr><tr><td>Vigencia de fechas</td><td>29</td></tr><tr><td>Teléfonos citados</td><td>10</td></tr><tr><td>Términos líder / staff</td><td>11</td></tr><tr><td>Borradores y solo inglés</td><td>7</td></tr><tr><td>Aprobación de fusiones, divisiones y diferenciaciones</td><td>104</td></tr><tr><td>Método de variantes de pregunta</td><td>698</td></tr><tr><td>Aprobación de títulos y respuestas digitales</td><td>111</td></tr></tbody></table></div><div class="card bar y"><div class="k">Empezar por aquí</div><p>La <b>política de la versión en inglés</b> cubre 192 piezas con una sola respuesta: archivar las copias idénticas y confirmar el texto vigente en las 16 que difieren.</p><p style="margin-top:14px">Después, un <b>dueño del tema por familia</b> para aprobar por lote.</p></div></div><aside class="notes">Aprobar por lote de familia, no artículo por artículo.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Cómo seguimos</div><h2 data-a>Seis pasos, <span class="grad">midiendo cada tanda</span></h2><div class="grid g2" style="margin-top:30px" data-pop><div class="card"><table class="tb"><thead><tr><th>Paso</th><th>Quién</th></tr></thead><tbody><tr><td>0 · Revisar el ruteo de la v33 (garantía, crédito) y repetir el Testing Center</td><td>Partner</td></tr><tr><td>1 · Política de inglés y un dueño por familia</td><td>Betterware</td></tr><tr><td>2 · Limpieza de forma por tandas</td><td>Partner, autónomo</td></tr><tr><td>3 · Lotes de títulos, respuestas digitales y variantes</td><td>Partner, con aprobación</td></tr><tr><td>4 · Contradicciones, fechas, teléfonos y respuestas cortas</td><td>Betterware</td></tr><tr><td>5 · Fusiones, archivados y divisiones aprobados</td><td>Partner, con aprobación</td></tr></tbody></table></div><div class="card bar g"><div class="k">Cómo se mide</div><p>Cada tanda se respalda, se compara antes y después, y se mide con el <b>mismo banco de 4,788 escenarios</b>.</p><p style="margin-top:14px">Si baja el acierto, se detiene y se revierte.</p><p style="margin-top:14px">Si cambia una cifra, fecha, teléfono o enlace, la acción pasa a aprobación.</p></div></div><aside class="notes">El banco que usamos hoy se repite por tanda.</aside></section>
+<section class="slide"><div class="eyebrow" data-a>Límites</div><h2 data-a>Qué <span class="grad">no mide</span> esta corrida</h2><div class="grid g4" style="margin-top:44px" data-pop><div class="card bar"><div class="k">Contenido</div><p>El índice del Partner trae el mismo contenido (3,880 fragmentos). La limpieza aún no está reflejada: hay que repetir el banco.</p></div><div class="card bar p"><div class="k">Juez automático</div><p>Sin calibrar con personas. Sus porcentajes no se comparan con los del 18-dic, solo entre las tres versiones.</p></div><div class="card bar y"><div class="k">Consultas sintéticas</div><p>Derivadas de los artículos; las conversaciones reales traen casos sin contenido que nada resuelve.</p></div><div class="card bar g"><div class="k">Base pública</div><p>35 artículos en línea no están marcados como públicos. Falta decidir si se marcan o el filtro usa otra visibilidad.</p></div></div><aside class="notes">Todo se hizo en la sandbox del Partner; producción sin cambios.</aside></section>
+<section class="slide cover"><div class="body" style="justify-content:center"><div class="eyebrow" data-a>Conclusión</div><h1 class="cover-title">Búsqueda lista,<br><span class="grad">ruteo y contenido en marcha</span></h1></div><img class="astro" src="assets/img/agent-astro.png" alt="" style="position:absolute;right:150px;top:300px;width:470px;z-index:1"><aside class="notes">Cierre.</aside></section>
+
+</div>
+<div id="tip"></div>
+<div id="notes"><div class="nh"></div><div class="nb"></div></div>
+<script src="assets/gsap.min.js"></script>
+<script>
+(() => {
+const deck = document.getElementById('deck');
+const slides = Array.from(deck.querySelectorAll('.slide'));
+const total = slides.length;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still/.test(location.search) || !window.gsap;
+const pad = n => String(n).padStart(2, '0');
+if (RM) document.documentElement.classList.add('rm');
+
+function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080);
+  deck.style.transform = `translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+/* chrome: pill co-brand + número */
+slides.forEach((s, i) => {
+  const p = document.createElement('div'); p.className = 'pill';
+  p.innerHTML = '<img src="assets/img/betterware-logo.png" alt="Betterware" style="height:22px"><i></i><img src="assets/img/sf-logo.svg" alt="Salesforce">';
+  s.prepend(p);
+  const n = document.createElement('div'); n.className = 'snum'; n.textContent = `${pad(i+1)} / ${pad(total)}`; s.append(n);
+});
+
+/* notas del orador (tecla N) */
+const notes = document.getElementById('notes');
+function showNotes(){ const s = slides[cur], a = s.querySelector('aside.notes');
+  notes.querySelector('.nh').innerHTML = `<span>Notas del orador · diapositiva ${cur+1}</span><span>min ${''}</span>`;
+  notes.querySelector('.nb').textContent = a ? a.textContent : ''; }
+
+/* ---------- coreografía por diapositiva ---------- */
+function play(s){
+  if (RM) return;
+  if (s._tl) { s._tl.progress(1).kill(); }
+  const tl = gsap.timeline(); s._tl = tl;
+  if (s.dataset.anim === 'cover') {
+    const t = s.querySelector('.cover-title');
+    if (!t.dataset.split) { t.dataset.split = 1;
+      t.innerHTML = t.innerHTML.replace(/(<span class="grad">)(.*?)(<\/span>)/, (m, a, b, c) => b.split(' ').map(w => `<span class="w"><span class="grad wi">${w}</span></span>`).join(' '))
+        .replace(/^([^<]+)/, m => m.trim().split(' ').map(w => `<span class="w"><span class="wi">${w}</span></span>`).join(' ') + ' '); }
+    tl.from(t.querySelectorAll('.wi'), {yPercent:110, duration:1, stagger:.09, ease:'power4.out'}, .15)
+      .from(s.querySelector('.astro'), {x:120, y:40, rotation:8, opacity:0, duration:1.4, ease:'power3.out'}, .3);
+    gsap.to(s.querySelector('.astro'), {y:'-=16', duration:3.2, repeat:-1, yoyo:true, ease:'sine.inOut', delay:1.6});
+  }
+  if (s.dataset.anim === 'divider') {
+    tl.from(s.querySelector('.chap'), {scale:.6, opacity:0, duration:1.1, ease:'expo.out'}, 0)
+      .from(s.querySelector('.glow'), {scale:.4, opacity:0, duration:1.6, ease:'power2.out'}, 0);
+  }
+  if (s.dataset.anim === 'plan') {
+    tl.from(s.querySelector('.tl-line'), {scaleX:0, duration:1.4, ease:'power2.inOut'}, .3)
+      .from(s.querySelectorAll('.dot'), {scale:0, duration:.5, stagger:.3, ease:'back.out(3)'}, .4);
+  }
+  tl.from(s.querySelectorAll('[data-a]'), {y:30, opacity:0, duration:.7, stagger:.08, ease:'power3.out'}, .05);
+  s.querySelectorAll('[data-pop]').forEach(g => tl.from(g.children, {y:26, scale:.95, opacity:0, duration:.6, stagger:.08, ease:'back.out(1.6)'}, .25));
+  tl.from(s.querySelectorAll('.spk'), {scale:0, rotation:-70, opacity:0, duration:1, stagger:.12, ease:'back.out(2)'}, .2);
+  setTimeout(() => { if (s._tl === tl && tl.progress() < 1) tl.progress(1); }, 4500);
+}
+
+/* ---------- navegación ---------- */
+const progress = document.getElementById('progress');
+let cur = 0;
+function go(i){ i = Math.max(0, Math.min(total-1, i));
+  slides[cur].classList.remove('active'); cur = i; slides[cur].classList.add('active');
+  progress.style.width = `${(cur+1)/total*100}%`; history.replaceState(null, '', '#' + (cur+1)); play(slides[cur]);
+  if (notes.classList.contains('show')) showNotes(); }
+addEventListener('keydown', e => {
+  if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); go(cur+1); }
+  else if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); go(cur-1); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(total-1);
+  else if (e.key === 'n' || e.key === 'N') { notes.classList.toggle('show'); showNotes(); }
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); } });
+deck.addEventListener('click', e => { if (e.target.closest('a,button,.no-advance,.pn,.sa,.qz') || getSelection().toString()) return;
+  (e.clientX < innerWidth * .25) ? go(cur-1) : go(cur+1); });
+cur = Math.max(0, Math.min(total-1, (parseInt(location.hash.slice(1)) || 1) - 1));
+slides[cur].classList.add('active'); go(cur);
+})();
+
+</script>
+</body>
+</html>
